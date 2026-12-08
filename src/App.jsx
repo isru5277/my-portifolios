@@ -36,11 +36,31 @@ function Icon({ name, size = 20 }) {
 
 const navItems = ["Home", "About", "Skills", "Experience", "Projects", "Contact"];
 
+function ProfileImage({ className, onOpen, alt, children, src }) {
+  return (
+    <button
+      type="button"
+      className={className}
+      onClick={onOpen}
+      aria-label={`Preview ${alt}`}
+    >
+      {children}
+      <img
+        src={src}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+      />
+    </button>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [showTop, setShowTop] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
@@ -68,6 +88,27 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!previewOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setPreviewOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.requestAnimationFrame(() => {
+      document.querySelector(".image-modal-close")?.focus();
+    });
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [previewOpen]);
+
   const handleSubmit = (event) => {
     event.preventDefault();
     setSubmitting(true);
@@ -87,10 +128,17 @@ export default function App() {
     <div className="app-shell">
       <nav className="navbar" aria-label="Main navigation">
         <div className="nav-inner">
-          <a className="brand" href="#home" aria-label="Go to home">
-            <span className="brand-mark">IY</span>
+          <div className="brand">
+            <ProfileImage
+              className="brand-mark"
+              onOpen={() => setPreviewOpen(true)}
+              alt={`${portfolioData.name} profile photo`}
+              src={portfolioData.profileImage}
+            />
+            <a href="#home" aria-label="Go to home">
             <span>{portfolioData.shortName}</span>
-          </a>
+            </a>
+          </div>
 
           <button
             className="menu-button"
@@ -159,10 +207,14 @@ export default function App() {
               ))}
             </div>
           </div>
-          <div className="profile-frame">
+          <ProfileImage
+            className="profile-frame"
+            onOpen={() => setPreviewOpen(true)}
+            alt={`${portfolioData.name} profile photo`}
+            src={portfolioData.profileImage}
+          >
             <div className="profile-accent" />
-            <img src={portfolioData.profileImage} alt={portfolioData.name} />
-          </div>
+          </ProfileImage>
         </section>
 
         <section id="about" className="section">
@@ -357,6 +409,45 @@ export default function App() {
           <p className="copyright">© {new Date().getFullYear()} {portfolioData.name}</p>
         </div>
       </footer>
+
+      {previewOpen && (
+        <div
+          className="image-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${portfolioData.name} profile photo preview`}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPreviewOpen(false);
+          }}
+        >
+          <button
+            type="button"
+            className="image-modal-close"
+            onClick={() => setPreviewOpen(false)}
+            aria-label="Close profile photo preview"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <img
+            className="image-modal-image"
+            src={portfolioData.profileImage}
+            alt={`${portfolioData.name} profile photo enlarged`}
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
 
       {showTop && (
         <button
