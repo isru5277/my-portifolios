@@ -37,7 +37,7 @@ function Icon({ name, size = 20 }) {
   );
 }
 
-const navItems = ["Home", "About", "Skills", "Experience", "Projects", "Contact"];
+const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Contact"];
 
 function ProfileImage({ className, onOpen, alt, children, src }) {
   return (
@@ -292,38 +292,6 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">Experience</p>
-            <h2>Project-focused experience</h2>
-          </div>
-          <div className="experience-list">
-            {experience.map((item) => (
-              <article className="experience-card" key={item.role}>
-                <div className="experience-meta">
-                  <span>{item.type}</span>
-                  <time>{item.startDate} — {item.endDate}</time>
-                </div>
-                <div className="experience-content">
-                  <p className="organization">{item.organization}</p>
-                  <h3>{item.role}</h3>
-                  <p>{item.description}</p>
-                  <ul>
-                    {item.responsibilities.map((responsibility) => (
-                      <li key={responsibility}>{responsibility}</li>
-                    ))}
-                  </ul>
-                  <div className="tag-list">
-                    {item.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="projects" className="section">
           <div className="section-heading">
             <p className="eyebrow">Selected work</p>
@@ -352,6 +320,38 @@ export default function App() {
                     <a className="text-link" href={project.github} target={project.github === "#" ? undefined : "_blank"} rel="noreferrer">
                       GitHub <span aria-hidden="true">↗</span>
                     </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className="section">
+          <div className="section-heading">
+            <p className="eyebrow">Experience</p>
+            <h2>Project-focused experience</h2>
+          </div>
+          <div className="experience-list">
+            {experience.map((item) => (
+              <article className="experience-card" key={item.role}>
+                <div className="experience-meta">
+                  <span>{item.type}</span>
+                  <time>{item.startDate} — {item.endDate}</time>
+                </div>
+                <div className="experience-content">
+                  <p className="organization">{item.organization}</p>
+                  <h3>{item.role}</h3>
+                  <p>{item.description}</p>
+                  <ul>
+                    {item.responsibilities.map((responsibility) => (
+                      <li key={responsibility}>{responsibility}</li>
+                    ))}
+                  </ul>
+                  <div className="tag-list">
+                    {item.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
                   </div>
                 </div>
               </article>
