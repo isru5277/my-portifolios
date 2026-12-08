@@ -15,6 +15,9 @@ function Icon({ name, size = 20 }) {
     mail: "M4 4h16v16H4zM4 6l8 7 8-7",
     github: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z",
     linkedin: "M5 8h3v11H5zm1.5-1.5A1.75 1.75 0 1 0 6.5 3a1.75 1.75 0 0 0 0 3.5ZM11 8h3v1.5c.42-.8 1.45-1.8 3-1.8 3.2 0 3.8 2.1 3.8 4.9V19h-3v-5.8c0-1.38-.03-3.15-2-3.15-2 0-2.3 1.55-2.3 3.05V19h-3V8Z",
+    graduation: "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.599 9.082a1 1 0 0 0 0 1.834l8.571 3.9a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5",
+    brain: "M9.5 4.5A2.5 2.5 0 0 0 7 7v.17A3 3 0 0 0 5 10v.17A3 3 0 0 0 4 15a3 3 0 0 0 5 2.24V6.5A2 2 0 0 0 9.5 4.5ZM14.5 4.5A2.5 2.5 0 0 1 17 7v.17A3 3 0 0 1 19 10v.17A3 3 0 0 1 20 15a3 3 0 0 1-5 2.24V6.5a2 2 0 0 1-.5-2ZM9 8h6M9 12h6M9 16h6",
+    lightbulb: "M9 18h6M10 22h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z",
   };
 
   return (
@@ -218,31 +221,44 @@ export default function App() {
         </section>
 
         <section id="about" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">About</p>
-            <h2>Building useful, thoughtful software</h2>
-          </div>
-          <div className="about-grid">
-            <article className="about-card">
-              <span>01</span>
-              <h3>Professional introduction</h3>
-              <p>I am a software developer focused on responsive interfaces, maintainable code, and practical solutions that solve real problems.</p>
-            </article>
-            <article className="about-card">
-              <span>02</span>
-              <h3>Academic background</h3>
-              <p>My studies cover software engineering, web applications, database management, and system design.</p>
-            </article>
-            <article className="about-card">
-              <span>03</span>
-              <h3>Interests & philosophy</h3>
-              <p>I am especially interested in AI, full-stack development, and creating clear experiences through reliable engineering and accessibility.</p>
-            </article>
-            <article className="about-card">
-              <span>04</span>
-              <h3>Career ambition</h3>
-              <p>I aim to grow as a professional who combines strong software fundamentals with an understanding of users and emerging technology.</p>
-            </article>
+          <div className="about-layout">
+            <ProfileImage
+              className="about-photo"
+              onOpen={() => setPreviewOpen(true)}
+              alt={`${portfolioData.name} profile portrait`}
+              src={portfolioData.profileImage}
+            />
+
+            <div className="about-content">
+              <p className="eyebrow">About Me</p>
+              <h2>Who Am I?</h2>
+              <div className="about-introduction">
+                <p>Hello! I'm Israel, a fourth-year Software Engineering student at Bahir Dar University and an aspiring Frontend Developer.</p>
+                <p>I enjoy transforming ideas into functional, user-friendly, and visually appealing web experiences. I am passionate about building responsive interfaces, solving problems, and continuously improving my software development skills.</p>
+                <p>I consider myself a problem solver who enjoys learning new technologies, exploring creative solutions, and turning challenges into opportunities to grow.</p>
+                <p>My goal is to become a skilled software engineer who builds meaningful digital solutions that solve real-world problems.</p>
+              </div>
+
+              <div className="about-highlights" aria-label="Professional information highlights">
+                <article className="about-highlight">
+                  <span className="highlight-icon"><Icon name="graduation" size={20} /></span>
+                  <div><strong>Education</strong><span>Fourth-Year Student</span><span>Bahir Dar University</span></div>
+                </article>
+                <article className="about-highlight">
+                  <span className="highlight-icon"><Icon name="code" size={20} /></span>
+                  <div><strong>Professional Focus</strong><span>Frontend Development</span><span>Building modern web experiences</span></div>
+                </article>
+                <article className="about-highlight">
+                  <span className="highlight-icon"><Icon name="brain" size={20} /></span>
+                  <div><strong>Strength</strong><span>Problem Solving</span><span>Analytical Thinking</span></div>
+                </article>
+                <article className="about-highlight">
+                  <span className="highlight-icon"><Icon name="lightbulb" size={20} /></span>
+                  <div><strong>Mindset</strong><span>Continuous Learning</span><span>Growth and Innovation</span></div>
+                </article>
+              </div>
+
+            </div>
           </div>
         </section>
 
