@@ -1,574 +1,372 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import { experience, portfolioData, projects, skills } from "./data/portfolioData";
+
+function Icon({ name, size = 20 }) {
+  const paths = {
+    sun: "M12 4V2m0 20v-2m8-8h2M2 12h2m14.36-6.36 1.42-1.42M4.22 19.78l1.42-1.42m12.72 0 1.42 1.42M4.22 4.22l1.42 1.42M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z",
+    moon: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    arrow: "m18 15-6-6-6 6",
+    code: "M8 9l-3 3 3 3m8-6 3 3-3 3M14 5l-4 14",
+    server: "M4 5h16v5H4zm0 9h16v5H4zM7 7.5h.01M7 16.5h.01",
+    database: "M4 6c0 2 3.58 3.5 8 3.5S20 8 20 6s-3.58-3.5-8-3.5S4 4 4 6Zm0 0v6c0 2 3.58 3.5 8 3.5s8-1.5 8-3.5V6m-16 6v6c0 2 3.58 3.5 8 3.5s8-1.5 8-3.5v-6",
+    tools: "M14.7 6.3a4 4 0 0 0-5-5L12 3.6 8.6 7 6.3 4.7a4 4 0 0 0 5 5l-6.6 6.6a2 2 0 1 0 2.8 2.8l6.6-6.6a4 4 0 0 0 5-5l-2.3 2.3-3.4-3.4 2.3-2.3Z",
+    mail: "M4 4h16v16H4zM4 6l8 7 8-7",
+    github: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z",
+    linkedin: "M5 8h3v11H5zm1.5-1.5A1.75 1.75 0 1 0 6.5 3a1.75 1.75 0 0 0 0 3.5ZM11 8h3v1.5c.42-.8 1.45-1.8 3-1.8 3.2 0 3.8 2.1 3.8 4.9V19h-3v-5.8c0-1.38-.03-3.15-2-3.15-2 0-2.3 1.55-2.3 3.05V19h-3V8Z",
+  };
+
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill={name === "github" || name === "linkedin" ? "currentColor" : "none"}
+      stroke={name === "github" || name === "linkedin" ? "none" : "currentColor"}
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={paths[name]} />
+    </svg>
+  );
+}
+
+const navItems = ["Home", "About", "Skills", "Experience", "Projects", "Contact"];
 
 export default function App() {
-  // Theme State ('default' | 'black' | 'light')
-  const [theme, setTheme] = useState("default");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [showTop, setShowTop] = useState(false);
+  const [formStatus, setFormStatus] = useState({ type: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
 
-  // Admin Access & Sign-In States
-  const [isAdminView, setIsAdminView] = useState(false);
-  const [isSignedIn, setIsSignedIn] = useState(false);
-  const [adminEmail, setAdminEmail] = useState("");
-  const [adminPassword, setAdminPassword] = useState("");
-  const [adminTab, setAdminTab] = useState("settings");
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
-  // Certificate Viewer Modal State
-  const [selectedCert, setSelectedCert] = useState(null);
-
-  // Israel's Profile Image (Replace with your own image path e.g. "/israel.jpg" in public folder)
-  const israelAvatar = "/israel.jpg";
-
-  // 3 Projects inside Outer Box
-  const [projects] = useState([
-    {
-      id: 1,
-      title: "E-Commerce Web Platform",
-      description:
-        "Full-stack shopping application built with React, REST APIs, and responsive product filtering.",
-      image:
-        "https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80",
-      liveDemo: "https://example.com",
-      sourceCode: "https://github.com",
-    },
-    {
-      id: 2,
-      title: "Hospital Management Desktop App",
-      description:
-        "JavaFX and MySQL desktop software for managing patient appointments, records, and billing.",
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-      liveDemo: "https://example.com",
-      sourceCode: "https://github.com",
-    },
-    {
-      id: 3,
-      title: "Task & Team Tracker",
-      description:
-        "Real-time project board with status updates, role permissions, and theme support.",
-      image:
-        "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
-      liveDemo: "https://example.com",
-      sourceCode: "https://github.com",
-    },
-  ]);
-
-  // Certificates Data
-  const [certificates, setCertificates] = useState([
-  
-    {
-      id: 1,
-      title: "Advanced Web Development Track (React)",
-      issuer: "BiT Career Development Center (BiT-CDC)",
-      year: "2026",
-      image: "/bit-cert.jpg",
-    },
-  ]);
-  
-
-  const [newCertTitle, setNewCertTitle] = useState("");
-  const [newCertIssuer, setNewCertIssuer] = useState("");
-  const [contactSent, setContactSent] = useState(false);
-
-  const cycleTheme = () => {
-    if (theme === "default") setTheme("black");
-    else if (theme === "black") setTheme("light");
-    else setTheme("default");
-  };
-
-  const handleEmailSignIn = (e) => {
-    e.preventDefault();
-    if (adminEmail.trim() && adminPassword.trim()) {
-      setIsSignedIn(true);
-    }
-  };
-
-  const handleContinueWithGoogle = () => {
-    setIsSignedIn(true);
-  };
-
-  const handleAddCertificate = (e) => {
-    e.preventDefault();
-    if (!newCertTitle.trim() || !newCertIssuer.trim()) return;
-    setCertificates([
-      ...certificates,
-      {
-        id: Date.now(),
-        title: newCertTitle.trim(),
-        issuer: newCertIssuer.trim(),
-        year: "2026",
+  useEffect(() => {
+    const sections = navItems.map((item) => document.getElementById(item.toLowerCase()));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible[0]) setActiveSection(visible[0].target.id);
       },
-    ]);
-    setNewCertTitle("");
-    setNewCertIssuer("");
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((section) => section && observer.observe(section));
+
+    const onScroll = () => setShowTop(window.scrollY > 500);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setSubmitting(true);
+    setFormStatus({ type: "", message: "" });
+    window.setTimeout(() => {
+      setSubmitting(false);
+      setFormStatus({
+        type: "success",
+        message:
+          "Thank you. This portfolio form is not connected to a mail service. Please use a direct contact option when available.",
+      });
+      event.target.reset();
+    }, 600);
   };
 
-  // ==================== ADMIN VIEW ====================
-  if (isAdminView) {
-    if (!isSignedIn) {
-      return (
-        <div className="app-wrapper" data-theme={theme}>
-          <div className="login-wrapper">
-            <div className="login-card">
-              <h2 style={{ marginBottom: "0.4rem" }}>Sign In</h2>
-              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: "1.25rem" }}>
-                Sign in to manage your portfolio settings and certificates.
-              </p>
-
-              <button
-                type="button"
-                className="btn btn-google"
-                onClick={handleContinueWithGoogle}
-              >
-                <span>G</span> Continue with Google Account
-              </button>
-
-              <div className="divider">or</div>
-
-              <form onSubmit={handleEmailSignIn}>
-                <div className="form-group">
-                  <label>Email</label>
-                  <input
-                    type="email"
-                    className="form-control"
-                    placeholder="name@example.com"
-                    value={adminEmail}
-                    onChange={(e) => setAdminEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label>Password</label>
-                  <input
-                    type="password"
-                    className="form-control"
-                    placeholder="Enter password"
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                    required
-                  />
-                </div>
-                <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>
-                  Sign In
-                </button>
-              </form>
-
-              <button
-                type="button"
-                className="btn btn-outline"
-                style={{ width: "100%", marginTop: "1rem" }}
-                onClick={() => setIsAdminView(false)}
-              >
-                ← Back to Portfolio
-              </button>
-            </div>
-          </div>
-        </div>
-      );
-    }
-
-    return (
-      <div className="app-wrapper" data-theme={theme}>
-        <div className="admin-layout">
-          <aside className="admin-sidebar">
-            <h2 style={{ marginBottom: "1rem", color: "var(--accent)" }}>
-              Dashboard
-            </h2>
-            <button
-              className={`sidebar-btn ${adminTab === "settings" ? "active" : ""}`}
-              onClick={() => setAdminTab("settings")}
-            >
-              Theme Settings
-            </button>
-            <button
-              className={`sidebar-btn ${adminTab === "certificates" ? "active" : ""}`}
-              onClick={() => setAdminTab("certificates")}
-            >
-              Certificates
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ marginTop: "auto" }}
-              onClick={() => setIsAdminView(false)}
-            >
-              ← Back to Portfolio
-            </button>
-            <button
-              className="btn btn-outline"
-              onClick={() => {
-                setIsSignedIn(false);
-                setAdminEmail("");
-                setAdminPassword("");
-              }}
-            >
-              Sign Out
-            </button>
-          </aside>
-
-          <main className="admin-main">
-            {adminTab === "settings" && (
-              <div className="card-box">
-                <h3>Appearance & Theme</h3>
-                <p style={{ color: "var(--text-muted)", margin: "0.6rem 0 1rem" }}>
-                  Choose between Default, Black, and Light mode across the entire portfolio.
-                </p>
-                <p>
-                  Active Mode:{" "}
-                  <strong style={{ color: "var(--accent)", textTransform: "uppercase" }}>
-                    {theme}
-                  </strong>
-                </p>
-                <div className="theme-options">
-                  <button
-                    className={`btn ${theme === "default" ? "btn-primary" : "btn-outline"}`}
-                    onClick={() => setTheme("default")}
-                  >
-                    Default
-                  </button>
-                  <button
-                    className={`btn ${theme === "black" ? "btn-primary" : "btn-outline"}`}
-                    onClick={() => setTheme("black")}
-                  >
-                    Black
-                  </button>
-                  <button
-                    className={`btn ${theme === "light" ? "btn-primary" : "btn-outline"}`}
-                    onClick={() => setTheme("light")}
-                  >
-                    Light
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {adminTab === "certificates" && (
-              <div className="card-box">
-                <h3>Add Certificate</h3>
-                <form onSubmit={handleAddCertificate} style={{ marginTop: "1rem" }}>
-                  <div className="form-group">
-                    <label>Certificate Title</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="e.g. Full-Stack Web Development"
-                      value={newCertTitle}
-                      onChange={(e) => setNewCertTitle(e.target.value)}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Issuer</label>
-                    <input
-                      type="text"
-                      className="form-control"
-                      placeholder="e.g. Coursera"
-                      value={newCertIssuer}
-                      onChange={(e) => setNewCertIssuer(e.target.value)}
-                    />
-                  </div>
-                  <button type="submit" className="btn btn-primary">
-                    Add Certificate
-                  </button>
-                </form>
-              </div>
-            )}
-          </main>
-        </div>
-      </div>
-    );
-  }
-
-  // ==================== MAIN PORTFOLIO VIEW ====================
   return (
-    <div className="app-wrapper" data-theme={theme}>
-      {/* Compact Navbar with Israel Image & Name (Testimonials Excluded from Nav) */}
-      <nav className="navbar">
-        <div className="container nav-content">
-          <a href="#home" className="logo-group">
-            <img src={israelAvatar} alt="Israel" className="nav-avatar" />
-            <span className="logo-text">Israel</span>
+    <div className="app-shell">
+      <nav className="navbar" aria-label="Main navigation">
+        <div className="nav-inner">
+          <a className="brand" href="#home" aria-label="Go to home">
+            <span className="brand-mark">IY</span>
+            <span>{portfolioData.shortName}</span>
           </a>
 
-          <ul className={`nav-links ${mobileMenuOpen ? "open" : ""}`}>
-            <li><a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a></li>
-            <li><a href="#about" onClick={() => setMobileMenuOpen(false)}>About</a></li>
-            <li><a href="#projects" onClick={() => setMobileMenuOpen(false)}>Projects</a></li>
-            <li><a href="#skills" onClick={() => setMobileMenuOpen(false)}>Skills</a></li>
-            <li><a href="#experience" onClick={() => setMobileMenuOpen(false)}>Experience</a></li>
-            <li><a href="#contact" onClick={() => setMobileMenuOpen(false)}>Contact</a></li>
-          </ul>
+          <button
+            className="menu-button"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name="menu" size={22} />
+          </button>
 
-          <div className="nav-actions">
-            <button className="btn btn-outline" onClick={cycleTheme}>
-              Theme: {theme}
-            </button>
-            <button className="btn btn-primary" onClick={() => setIsAdminView(true)}>
-              Admin
-            </button>
-            <button
-              className="mobile-menu-btn"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              ☰
-            </button>
+          <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+            {navItems.map((item) => (
+              <a
+                key={item}
+                className={activeSection === item.toLowerCase() ? "active" : ""}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item}
+              </a>
+            ))}
           </div>
+
+          <button
+            className="theme-button"
+            type="button"
+            onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={18} />
+          </button>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <header id="home" className="hero container">
-        <span className="hero-badge">Israel • Software Engineer</span>
-        <h1>
-          Building Modern Web & <br />
-          Desktop Applications
-        </h1>
-        <p>
-          Hi, I am Israel. I build responsive web applications with React and
-          desktop/database systems using JavaFX and MySQL.
-        </p>
-        <div className="hero-buttons">
-          <a href="#projects" className="btn btn-primary">
-            View My Projects
-          </a>
-          <a href="#contact" className="btn btn-outline">
-            Contact Me
-          </a>
-        </div>
-      </header>
+      <main>
+        <section id="home" className="hero section">
+          <div className="hero-copy">
+            <p className="eyebrow">Hello, I'm</p>
+            <h1>{portfolioData.name}</h1>
+            <p className="hero-headline">{portfolioData.headline}</p>
+            <p className="hero-introduction">{portfolioData.introduction}</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">View My Projects</a>
+              <a
+                className="button button-secondary"
+                href={portfolioData.cvLink}
+                title={portfolioData.cvLink === "#" ? "CV link to be added" : "Download CV"}
+              >
+                Download CV
+              </a>
+            </div>
+            <div className="social-row" aria-label="Social links">
+              {portfolioData.socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  className={social.url === "#" ? "social-link unavailable" : "social-link"}
+                  aria-label={social.url === "#" ? `${social.label} profile link to be added` : social.label}
+                  title={social.url === "#" ? "Link to be added" : social.label}
+                  {...(social.url !== "#" ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <Icon name={social.label.toLowerCase()} size={18} />
+                  <span>{social.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="profile-frame">
+            <div className="profile-accent" />
+            <img src={portfolioData.profileImage} alt={portfolioData.name} />
+          </div>
+        </section>
 
-      {/* About Section (Solid Single Color Heading) */}
-      <section id="about" className="section container">
-        <h2 className="section-title">About Me</h2>
-        <div className="about-grid">
-          <div className="about-box">
-            <h3>Who I Am</h3>
-            <p>
-              I am Israel, a Software Engineering student focused on clean code,
-              practical interfaces, and reliable databases.
-            </p>
+        <section id="about" className="section">
+          <div className="section-heading">
+            <p className="eyebrow">About</p>
+            <h2>Building useful, thoughtful software</h2>
           </div>
-          <div className="about-box">
-            <h3>Education</h3>
-            <p>
-              Software Engineering studies covering Web Applications, Database
-              Management, and System Design.
-            </p>
+          <div className="about-grid">
+            <article className="about-card">
+              <span>01</span>
+              <h3>Professional introduction</h3>
+              <p>I am a software developer focused on responsive interfaces, maintainable code, and practical solutions that solve real problems.</p>
+            </article>
+            <article className="about-card">
+              <span>02</span>
+              <h3>Academic background</h3>
+              <p>My studies cover software engineering, web applications, database management, and system design.</p>
+            </article>
+            <article className="about-card">
+              <span>03</span>
+              <h3>Interests & philosophy</h3>
+              <p>I am especially interested in AI, full-stack development, and creating clear experiences through reliable engineering and accessibility.</p>
+            </article>
+            <article className="about-card">
+              <span>04</span>
+              <h3>Career ambition</h3>
+              <p>I aim to grow as a professional who combines strong software fundamentals with an understanding of users and emerging technology.</p>
+            </article>
           </div>
-          <div className="about-box">
-            <h3>What I Do</h3>
-            <p>
-              I build web frontends in React and desktop/database applications
-              with JavaFX and MySQL.
-            </p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Projects Section (1 Outer Box containing 3 Project Boxes) */}
-      <section id="projects" className="section container">
-        <h2 className="section-title">Featured Projects</h2>
-        <div className="projects-outer-box">
-          <div className="projects-outer-header">
-            <h3>Selected Works</h3>
-            <span style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-              Live Demos & Source Code
-            </span>
+        <section id="skills" className="section">
+          <div className="section-heading">
+            <p className="eyebrow">Capabilities</p>
+            <h2>Technical skills</h2>
           </div>
+          <div className="skills-grid">
+            {skills.map((category) => (
+              <article className="skill-card" key={category.title}>
+                <div className="card-icon"><Icon name={category.icon} size={21} /></div>
+                <h3>{category.title}</h3>
+                <div className="technology-list">
+                  {category.technologies.map((technology) => (
+                    <div className="technology" key={technology.name}>
+                      {technology.icon ? (
+                        <img
+                          src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technology.icon}`}
+                          alt=""
+                        />
+                      ) : (
+                        <span className="technology-fallback">◆</span>
+                      )}
+                      <span>{technology.name}</span>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-          <div className="projects-inner-grid">
-            {projects.map((project) => (
-              <div key={project.id} className="project-inner-box">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="project-img"
-                />
-                <div className="project-body">
+        <section id="experience" className="section">
+          <div className="section-heading">
+            <p className="eyebrow">Experience</p>
+            <h2>Project-focused experience</h2>
+          </div>
+          <div className="experience-list">
+            {experience.map((item) => (
+              <article className="experience-card" key={item.role}>
+                <div className="experience-meta">
+                  <span>{item.type}</span>
+                  <time>{item.startDate} — {item.endDate}</time>
+                </div>
+                <div className="experience-content">
+                  <p className="organization">{item.organization}</p>
+                  <h3>{item.role}</h3>
+                  <p>{item.description}</p>
+                  <ul>
+                    {item.responsibilities.map((responsibility) => (
+                      <li key={responsibility}>{responsibility}</li>
+                    ))}
+                  </ul>
+                  <div className="tag-list">
+                    {item.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="section">
+          <div className="section-heading">
+            <p className="eyebrow">Selected work</p>
+            <h2>Projects</h2>
+          </div>
+          <div className="projects-grid">
+            {projects.map((project, index) => (
+              <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.title}>
+                {project.featured && <span className="featured-label">Featured project</span>}
+                <div className={`project-image project-image-${index + 1}`}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{project.title}</strong>
+                </div>
+                <div className="project-content">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
+                  <div className="tag-list">
+                    {project.technologyNames.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
                   <div className="project-actions">
-                    <a
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-primary"
-                    >
-                      Live Demo
+                    <a className="text-link" href={project.demo} target={project.demo === "#" ? undefined : "_blank"} rel="noreferrer">
+                      Live demo <span aria-hidden="true">↗</span>
                     </a>
-                    <a
-                      href={project.sourceCode}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline"
-                    >
-                      Source Code
+                    <a className="text-link" href={project.github} target={project.github === "#" ? undefined : "_blank"} rel="noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Skills Section (Frontend & Backend + Rotating React & MySQL) */}
-      <section id="skills" className="section container">
-        <h2 className="section-title">Technical Skills</h2>
-        <div className="skills-grid">
-          <div className="skill-box">
-            <h3>Frontend</h3>
-            <div className="skill-list">
-              <div className="skill-item">
-                <span className="rotate-icon">⚛</span> React
-              </div>
-              <div className="skill-item">HTML5</div>
-              <div className="skill-item">CSS3</div>
-              <div className="skill-item">JavaScript</div>
-            </div>
-          </div>
-
-          <div className="skill-box">
-            <h3>Backend</h3>
-            <div className="skill-list">
-              <div className="skill-item">JavaFX</div>
-              <div className="skill-item">
-                <span className="rotate-icon">⚙</span> MySQL
-              </div>
-              <div className="skill-item">Java</div>
-              <div className="skill-item">REST APIs</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience & Certificates Section */}
-      <section id="experience" className="section container">
-        <h2 className="section-title">Experience & Certificates</h2>
-        <div className="exp-cert-grid">
-          <div className="card-box">
-            <h3 style={{ marginBottom: "1.25rem" }}>Experience</h3>
-            <div className="exp-item">
-              <span className="exp-date">2025 - Present</span>
-              <h4>Frontend & React Developer</h4>
-              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-                Built responsive web dashboards, portfolios, and interactive UI components.
-              </p>
-            </div>
-            <div className="exp-item">
-              <span className="exp-date">2024 - 2025</span>
-              <h4>JavaFX & Database Developer</h4>
-              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-                Designed relational schemas in MySQL and connected them with JavaFX desktop apps.
-              </p>
-            </div>
-          </div>
-
-          <div className="card-box">
-            <h3 style={{ marginBottom: "1.25rem" }}>Certificates</h3>
-            {certificates.map((cert) => (
-              <div key={cert.id} className="cert-item">
-                <div>
-                  <strong>{cert.title}</strong>
-                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>
-                    {cert.issuer} • {cert.year}
-                  </p>
+        <section id="contact" className="section">
+          <div className="contact-layout">
+            <div className="contact-intro">
+              <p className="eyebrow">Contact</p>
+              <h2>Let's Work Together</h2>
+              <p>I am open to professional collaboration, development opportunities, and interesting projects.</p>
+              <div className="contact-cards">
+                <div className="contact-card">
+                  <Icon name="mail" size={20} />
+                  <div><span>Email</span><small>Address to be added</small></div>
                 </div>
-                <button
-                  className="btn btn-outline"
-                  onClick={() => setSelectedCert(cert)}
-                >
-                  View
-                </button>
+                <div className="contact-card">
+                  <Icon name="linkedin" size={20} />
+                  <div><span>LinkedIn</span><small>Profile link to be added</small></div>
+                </div>
+                <div className="contact-card">
+                  <Icon name="github" size={20} />
+                  <div><span>GitHub</span><small>Profile link to be added</small></div>
+                </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="section container">
-        <h2 className="section-title">Contact Me</h2>
-        <div className="contact-box">
-          {contactSent ? (
-            <div style={{ textAlign: "center" }}>
-              <h3 style={{ color: "var(--accent)", marginBottom: "0.5rem" }}>
-                Message Sent
-              </h3>
-              <p style={{ color: "var(--text-muted)", marginBottom: "1rem" }}>
-                Thank you for reaching out. I will get back to you soon.
-              </p>
-              <button className="btn btn-outline" onClick={() => setContactSent(false)}>
-                Send Another Message
-              </button>
             </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setContactSent(true);
-              }}
-            >
-              <div className="form-group">
-                <label>Your Name</label>
-                <input type="text" className="form-control" required placeholder="Enter your name" />
-              </div>
-              <div className="form-group">
-                <label>Your Email</label>
-                <input type="email" className="form-control" required placeholder="Enter your email" />
-              </div>
-              <div className="form-group">
-                <label>Message</label>
-                <textarea className="form-control" rows="4" required placeholder="Write your message..."></textarea>
-              </div>
-              <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>
-                Send Message
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
 
-      {/* Footer */}
-      <footer className="footer">
-        <div className="container">
-          <p>© {new Date().getFullYear()} Israel. Built with React & CSS.</p>
+            <form className="contact-form" onSubmit={handleSubmit}>
+              <div className="field-row">
+                <div className="field">
+                  <label htmlFor="full-name">Full name</label>
+                  <input id="full-name" name="fullName" type="text" autoComplete="name" required />
+                </div>
+                <div className="field">
+                  <label htmlFor="email">Email address</label>
+                  <input id="email" name="email" type="email" autoComplete="email" required />
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="subject">Subject</label>
+                <input id="subject" name="subject" type="text" required />
+              </div>
+              <div className="field">
+                <label htmlFor="message">Message</label>
+                <textarea id="message" name="message" rows="5" required />
+              </div>
+              <button className="button button-primary submit-button" type="submit" disabled={submitting}>
+                {submitting ? "Sending..." : "Send Message"}
+              </button>
+              {formStatus.message && (
+                <p className={`form-status ${formStatus.type}`} role="status">{formStatus.message}</p>
+              )}
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-inner">
+          <div>
+            <a className="footer-brand" href="#home">{portfolioData.name}</a>
+            <p>AI Enthusiast & Software Developer</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            {navItems.slice(0, 5).map((item) => (
+              <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>
+            ))}
+          </nav>
+          <p className="copyright">© {new Date().getFullYear()} {portfolioData.name}</p>
         </div>
       </footer>
 
-      {/* Certificate Viewer Modal */}
-      {selectedCert && (
-        <div className="modal-backdrop" onClick={() => setSelectedCert(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ color: "var(--accent)", marginBottom: "0.5rem" }}>
-              {selectedCert.title}
-            </h3>
-            <p style={{ marginBottom: "1rem", color: "var(--text-muted)" }}>
-              Issued by <strong>{selectedCert.issuer}</strong> ({selectedCert.year})
-            </p>
-            <div
-              style={{
-                padding: "2rem",
-                border: "2px dashed var(--border-color)",
-                borderRadius: "10px",
-                textAlign: "center",
-                marginBottom: "1.25rem",
-              }}
-            >
-              <p style={{ fontWeight: "700", fontSize: "1.1rem" }}>
-                CERTIFICATE OF COMPLETION
-              </p>
-              <p style={{ color: "var(--text-muted)", marginTop: "0.5rem" }}>
-                Awarded to Israel for completing {selectedCert.title}.
-              </p>
-            </div>
-            <button
-              className="btn btn-primary"
-              style={{ width: "100%" }}
-              onClick={() => setSelectedCert(null)}
-            >
-              Close
-            </button>
-          </div>
-        </div>
+      {showTop && (
+        <button
+          className="scroll-top"
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Scroll to top"
+        >
+          <Icon name="arrow" size={18} />
+        </button>
       )}
     </div>
   );
