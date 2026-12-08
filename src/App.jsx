@@ -438,14 +438,9 @@ export default function App() {
         <section id="experience" className="section experience-section">
           <div className="experience-main-content">
             <div className="section-heading experience-heading">
-              <p className="eyebrow">My Journey</p>
-              <h2>Experience &amp; Professional Journey</h2>
-              <p className="experience-introduction">
-                Every experience is an opportunity to learn, grow, solve problems, and build meaningful solutions. Here&apos;s my React training certificate, followed by two clearly labeled sample project scenarios.
-              </p>
-              <p className="experience-demo-disclaimer">
-                The project samples are illustrative demos, not claims of employment or completed work.
-              </p>
+              <p className="eyebrow">experiance</p>
+             
+              
             </div>
             <div className="experience-card-stack">
               {orderedExperience.map((item, index) => (
