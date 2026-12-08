@@ -38,6 +38,105 @@ function Icon({ name, size = 20 }) {
 }
 
 const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Contact"];
+const orderedExperience = [...experience].sort(
+  (first, second) => Date.parse(second.startDate) - Date.parse(first.startDate)
+);
+const experienceCategoryIcons = {
+  "Demo Technical Project": "code",
+  "Technical Projects": "code",
+  "Academic Projects": "graduation",
+  "Professional Experience": "server",
+  "Internship Experience": "server",
+  "Leadership and Volunteering": "brain",
+  "Training and Certifications": "graduation",
+};
+const technologyIconPaths = {
+  React: "react/react-original.svg",
+  "React Router": "react/react-original.svg",
+  JavaScript: "javascript/javascript-original.svg",
+  CSS3: "css3/css3-original.svg",
+  Git: "git/git-original.svg",
+  Java: "java/java-original.svg",
+  JavaFX: "java/java-original.svg",
+  MySQL: "mysql/mysql-original.svg",
+};
+
+function ExperienceCard({ item, index }) {
+  const demoCount = orderedExperience.filter((experienceItem) => experienceItem.demo).length;
+  const demoIndex = item.demo
+    ? orderedExperience.slice(0, index + 1).filter((experienceItem) => experienceItem.demo).length
+    : 0;
+
+  return (
+    <article
+      className={`experience-showcase-card ${item.featured ? "is-featured" : ""}`}
+      aria-label={`${item.demo ? `Demo experience ${index + 1}` : "Certificate"}: ${item.role}`}
+    >
+      <div className="experience-showcase-card-top">
+        <span className="experience-category">
+          <Icon name={experienceCategoryIcons[item.category] || "code"} size={16} />
+          {item.category}
+        </span>
+        <span className="experience-demo-tag">
+          {item.demo
+            ? `Sample demo · ${String(demoIndex).padStart(2, "0")} / ${String(demoCount).padStart(2, "0")}`
+            : "Certificate"}
+        </span>
+      </div>
+      <div className={`experience-card-main ${item.certificateImage ? "has-certificate" : ""}`}>
+        {item.certificateImage && (
+          <figure className="experience-certificate-preview">
+            <img
+              src={item.certificateImage}
+              alt="Certificate of completion for the Advanced Web Development Track (React)"
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption>
+              One-month React training at BiT-CDC, including four assignments and the doctor-appointment final project.
+            </figcaption>
+          </figure>
+        )}
+        <div className="experience-card-details">
+          <header className="experience-card-header">
+            <div className="experience-title-group">
+              <p className="experience-organization">{item.organization}</p>
+              <h3>{item.role}</h3>
+            </div>
+            {item.featured && <span className="experience-featured">Featured</span>}
+          </header>
+          <div className="experience-details">
+            <span className="experience-date-label">{item.demo ? "Demo timeline" : "Completed"}</span>
+            <span className="experience-date">
+              <time>{item.startDate}</time> – <time>{item.endDate}</time>
+            </span>
+            {item.location && <span className="experience-location">{item.location}</span>}
+          </div>
+          <p className="experience-description">{item.description}</p>
+          <ul className="experience-responsibilities">
+            {item.responsibilities.map((responsibility) => (
+              <li key={responsibility}>{responsibility}</li>
+            ))}
+          </ul>
+          <div className="experience-technologies" aria-label={`Technologies for ${item.role}`}>
+            {item.technologies.map((technology) => (
+              <span className="experience-technology" key={technology}>
+                {technologyIconPaths[technology] && (
+                  <img
+                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technologyIconPaths[technology]}`}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                {technology}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 function ProfileImage({ className, onOpen, alt, children, src }) {
   return (
@@ -301,9 +400,15 @@ export default function App() {
             {projects.map((project, index) => (
               <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.title}>
                 {project.featured && <span className="featured-label">Featured project</span>}
-                <div className={`project-image project-image-${index + 1}`}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <strong>{project.title}</strong>
+                <div className={`project-image project-image-${index + 1} ${project.image ? "has-thumbnail" : ""}`}>
+                  {project.image ? (
+                    <img className="project-thumbnail" src={project.image} alt={`${project.title} screenshot`} />
+                  ) : (
+                    <>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <strong>{project.title}</strong>
+                    </>
+                  )}
                 </div>
                 <div className="project-content">
                   <h3>{project.title}</h3>
@@ -327,35 +432,27 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" className="section">
-          <div className="section-heading">
-            <p className="eyebrow">Experience</p>
-            <h2>Project-focused experience</h2>
-          </div>
-          <div className="experience-list">
-            {experience.map((item) => (
-              <article className="experience-card" key={item.role}>
-                <div className="experience-meta">
-                  <span>{item.type}</span>
-                  <time>{item.startDate} — {item.endDate}</time>
-                </div>
-                <div className="experience-content">
-                  <p className="organization">{item.organization}</p>
-                  <h3>{item.role}</h3>
-                  <p>{item.description}</p>
-                  <ul>
-                    {item.responsibilities.map((responsibility) => (
-                      <li key={responsibility}>{responsibility}</li>
-                    ))}
-                  </ul>
-                  <div className="tag-list">
-                    {item.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
+        <section id="experience" className="section experience-section">
+          <div className="experience-main-content">
+            <div className="section-heading experience-heading">
+              <p className="eyebrow">My Journey</p>
+              <h2>Experience &amp; Professional Journey</h2>
+              <p className="experience-introduction">
+                Every experience is an opportunity to learn, grow, solve problems, and build meaningful solutions. Here&apos;s my React training certificate, followed by two clearly labeled sample project scenarios.
+              </p>
+              <p className="experience-demo-disclaimer">
+                The project samples are illustrative demos, not claims of employment or completed work.
+              </p>
+            </div>
+            <div className="experience-card-stack">
+              {orderedExperience.map((item, index) => (
+                <ExperienceCard
+                  item={item}
+                  index={index}
+                  key={item.id}
+                />
+              ))}
+            </div>
           </div>
         </section>
 

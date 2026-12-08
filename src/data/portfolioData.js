@@ -1,3 +1,6 @@
+import doctorAppointmentImage from "../assets/doctor.png";
+import certificateImage from "../assets/certificate.jpg";
+
 export const portfolioData = {
   name: "Israel Yihun",
   shortName: "Israel",
@@ -49,46 +52,73 @@ export const skills = [
 
 export const experience = [
   {
-    organization: "Portfolio Project Work",
-    role: "Frontend & React Developer",
-    type: "Project experience",
-    startDate: "2025",
-    endDate: "Present",
+    id: "react-training-certificate",
+    organization: "Bahir Dar Institute of Technology — Career Development Center (BiT-CDC)",
+    role: "Advanced Web Development Track (React)",
+    category: "Training and Certifications",
+    startDate: "December 2, 2025",
+    endDate: "January 3, 2026",
+    location: "",
     description:
-      "Developed responsive web dashboards, portfolios, and interactive interface components.",
+      "Certificate of completion for a one-month React training program covering component-based development, state management, routing, API integration, and responsive design.",
     responsibilities: [
-      "Built reusable React components.",
-      "Implemented responsive layouts and theme support.",
-      "Improved usability and visual consistency.",
+      "Completed four course assignments.",
+      "Completed a final project titled doctor-appointment.",
     ],
-    technologies: ["React", "JavaScript", "CSS3"],
+    technologies: ["React", "Routing", "API Integration", "Responsive Design"],
+    featured: true,
+    demo: false,
+    certificateImage,
   },
   {
-    organization: "Database Application Projects",
-    role: "JavaFX & Database Developer",
-    type: "Project experience",
+    id: "demo-product-dashboard",
+    organization: "Demo Project: Product Dashboard",
+    role: "UI Developer — Sample Experience",
+    category: "Demo Technical Project",
     startDate: "2024",
     endDate: "2025",
+    location: "",
     description:
-      "Designed relational database structures and connected them to Java desktop applications.",
+      "Sample scenario for a compact catalog dashboard focused on product discovery and straightforward administration.",
     responsibilities: [
-      "Created MySQL schemas.",
-      "Developed JavaFX interfaces.",
-      "Integrated application workflows with database operations.",
+      "Organize product information into readable, responsive views.",
+      "Create reusable layouts for filtering and product details.",
+      "Check interface behavior across common screen sizes.",
+    ],
+    technologies: ["JavaScript", "CSS3", "Git"],
+    featured: false,
+    demo: true,
+  },
+  {
+    id: "demo-records-tool",
+    organization: "Demo Project: Records Management Tool",
+    role: "Java Application Developer — Sample Experience",
+    category: "Demo Technical Project",
+    startDate: "2023",
+    endDate: "2024",
+    location: "",
+    description:
+      "Sample scenario for a desktop records tool that organizes structured information and common data-entry tasks.",
+    responsibilities: [
+      "Sketch a simple desktop workflow for browsing and updating records.",
+      "Connect interface actions to structured data operations.",
+      "Keep data-entry feedback clear and consistent.",
     ],
     technologies: ["Java", "JavaFX", "MySQL"],
+    featured: false,
+    demo: true,
   },
 ];
 
 export const projects = [
   {
-    title: "E-Commerce Web Platform",
+    title: "Doctor Appointment System",
     description:
-      "A full-stack shopping application with responsive product browsing and filtering.",
-    image: null,
-    technologyNames: ["React", "REST APIs", "CSS3"],
-    github: "#",
-    demo: "#",
+      "A React application for patient registration, appointment booking, and patient and doctor dashboards.",
+    image: doctorAppointmentImage,
+    technologyNames: ["React", "React Router", "JavaScript"],
+    github: "https://github.com/isru5277/doctor-appointment",
+    demo: "https://docter-appointment.vercel.app/",
     featured: true,
   },
   {
