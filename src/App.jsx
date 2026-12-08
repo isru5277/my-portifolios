@@ -17,8 +17,7 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   // Israel's Profile Image (Replace with your own image path e.g. "/israel.jpg" in public folder)
-  const israelAvatar =
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80";
+  const israelAvatar = "/israel.jpg";
 
   // 3 Projects inside Outer Box
   const [projects] = useState([
@@ -56,19 +55,16 @@ export default function App() {
 
   // Certificates Data
   const [certificates, setCertificates] = useState([
+  
     {
       id: 1,
-      title: "React Frontend Development Certificate",
-      issuer: "Meta / Coursera",
-      year: "2025",
-    },
-    {
-      id: 2,
-      title: "Relational Database & MySQL Mastery",
-      issuer: "Oracle Academy",
-      year: "2025",
+      title: "Advanced Web Development Track (React)",
+      issuer: "BiT Career Development Center (BiT-CDC)",
+      year: "2026",
+      image: "/bit-cert.jpg",
     },
   ]);
+  
 
   const [newCertTitle, setNewCertTitle] = useState("");
   const [newCertIssuer, setNewCertIssuer] = useState("");
