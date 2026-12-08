@@ -53,7 +53,7 @@ a {
 .app-shell {
   min-height: 100vh;
   padding-top: 72px;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .navbar {
@@ -343,7 +343,6 @@ a {
 }
 
 .skill-card,
-.experience-card,
 .project-card,
 .contact-card,
 .contact-form {
@@ -465,7 +464,7 @@ a {
   line-height: 1.35;
 }
 
-.experience-card p,
+.experience-showcase-card .experience-description,
 .project-card p,
 .contact-intro > p {
   color: var(--muted);
@@ -480,7 +479,6 @@ a {
 }
 
 .skill-card:hover,
-.experience-card:hover,
 .project-card:hover {
   border-color: var(--accent);
   transform: translateY(-3px);
@@ -528,55 +526,256 @@ a {
   color: var(--accent);
 }
 
-.experience-list {
-  display: grid;
-  gap: 14px;
+.experience-heading {
+  margin-bottom: 42px;
 }
 
-.experience-card {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 28px;
-  padding: 28px;
-  transition: 0.2s ease;
+.experience-heading h2 {
+  max-width: 760px;
 }
 
-.experience-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.experience-introduction {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.75;
+}
+
+.experience-demo-disclaimer {
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 0.78rem;
+  line-height: 1.6;
 }
 
-.experience-meta span {
-  color: var(--accent);
+.experience-section {
+  position: relative;
+}
+
+.experience-main-content {
+  display: grid;
+  justify-items: center;
+  gap: 30px;
+}
+
+.experience-card-main.has-certificate {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.experience-certificate-preview {
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-raised);
+}
+
+.experience-certificate-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.experience-certificate-preview figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.experience-card-details {
+  min-width: 0;
+}
+
+.experience-card-main.has-certificate .experience-card-header {
+  margin-top: 0;
+}
+
+.experience-section .experience-heading,
+.experience-card-stack {
+  width: min(100%, 850px);
+}
+
+.experience-section .experience-heading {
+  max-width: 850px;
+  margin-bottom: 0;
+}
+
+.experience-card-stack {
+  display: grid;
+  gap: 18px;
+  height: auto;
+  min-height: 0;
+  position: static;
+}
+
+.experience-showcase-card {
+  position: relative;
+  overflow: visible;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.experience-showcase-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.experience-showcase-card.is-featured {
+  border-left: 3px solid var(--accent);
+}
+
+.experience-showcase-card-top,
+.experience-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.experience-demo-tag {
+  color: var(--muted);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
-.experience-meta time {
+.experience-card-header {
+  align-items: flex-start;
+  margin-top: 26px;
+}
+
+.experience-title-group {
+  min-width: 0;
+}
+
+.experience-organization {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.experience-title-group h3 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.experience-category {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
   font-weight: 600;
 }
 
-.organization {
-  margin: 0 0 4px;
-  color: var(--accent) !important;
+.experience-category svg {
+  color: var(--accent);
+}
+
+.experience-featured {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.experience-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.experience-date-label {
+  color: var(--accent);
   font-weight: 700;
 }
 
-.experience-content h3 {
-  margin: 0 0 10px;
-  font-size: 1.35rem;
+.experience-date {
+  color: var(--text);
 }
 
-.experience-content ul {
-  margin: 14px 0;
-  padding-left: 18px;
+.experience-location::before {
+  content: "·";
+  margin-right: 16px;
+  color: var(--border);
+}
+
+.experience-description {
+  margin: 16px 0 0;
   color: var(--muted);
-  line-height: 1.75;
   font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.experience-responsibilities {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.experience-responsibilities li::marker {
+  color: var(--accent);
+}
+
+.experience-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.experience-technology {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.experience-technology img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
 }
 
 .tag-list {
@@ -623,6 +822,7 @@ a {
 }
 
 .project-image {
+  position: relative;
   min-height: 230px;
   display: flex;
   align-items: flex-end;
@@ -631,6 +831,22 @@ a {
   padding: 28px;
   background: linear-gradient(135deg, #1d3a50, #101a2b);
   border-bottom: 1px solid var(--border);
+}
+
+.project-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.project-image.has-thumbnail {
+  height: 230px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-raised);
 }
 
 .project-image-2 {
@@ -917,6 +1133,11 @@ footer {
     gap: 40px;
   }
 
+  .experience-card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -990,7 +1211,6 @@ footer {
     padding: 72px 16px;
   }
 
-  .experience-card,
   .contact-layout {
     grid-template-columns: 1fr;
   }
@@ -1057,10 +1277,6 @@ footer {
   }
 
 
-  .experience-card {
-    padding: 20px;
-  }
-
   .project-image {
     min-height: 210px;
   }
@@ -1071,5 +1287,22 @@ footer {
 
   .footer-inner nav {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .experience-section .experience-heading {
+    margin-bottom: 28px;
+  }
+
+  .experience-card-main.has-certificate {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-showcase-card {
+    transition: none;
   }
 }
