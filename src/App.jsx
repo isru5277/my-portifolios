@@ -62,7 +62,7 @@ const technologyIconPaths = {
   MySQL: "mysql/mysql-original.svg",
 };
 
-function ExperienceCard({ item, index }) {
+function ExperienceCard({ item, index, onImageOpen }) {
   const demoCount = orderedExperience.filter((experienceItem) => experienceItem.demo).length;
   const demoIndex = item.demo
     ? orderedExperience.slice(0, index + 1).filter((experienceItem) => experienceItem.demo).length
@@ -87,12 +87,24 @@ function ExperienceCard({ item, index }) {
       <div className="experience-card-main">
         {item.certificateImage ? (
           <figure className="experience-certificate-preview">
-            <img
-              src={item.certificateImage}
-              alt="Certificate of completion for the Advanced Web Development Track (React)"
-              loading="eager"
-              decoding="async"
-            />
+            <button
+              type="button"
+              className="experience-certificate-trigger"
+              onClick={() =>
+                onImageOpen(
+                  item.certificateImage,
+                  "Certificate of completion for the Advanced Web Development Track (React)"
+                )
+              }
+              aria-label="Open certificate image in full view"
+            >
+              <img
+                src={item.certificateImage}
+                alt=""
+                loading="eager"
+                decoding="async"
+              />
+            </button>
             <figcaption>Certificate of Completion · BiT-CDC</figcaption>
           </figure>
         ) : (
@@ -166,7 +178,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [showTop, setShowTop] = useState(false);
-  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewImage, setPreviewImage] = useState(null);
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
@@ -195,13 +207,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!previewOpen) return undefined;
+    if (!previewImage) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setPreviewOpen(false);
+      if (event.key === "Escape") setPreviewImage(null);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -213,7 +225,9 @@ export default function App() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [previewOpen]);
+  }, [previewImage]);
+
+  const openImagePreview = (src, alt) => setPreviewImage({ src, alt });
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -237,7 +251,7 @@ export default function App() {
           <div className="brand">
             <ProfileImage
               className="brand-mark"
-              onOpen={() => setPreviewOpen(true)}
+              onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
               alt={`${portfolioData.name} profile photo`}
               src={portfolioData.profileImage}
             />
@@ -300,7 +314,7 @@ export default function App() {
           </div>
           <ProfileImage
             className="profile-frame"
-            onOpen={() => setPreviewOpen(true)}
+            onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
             alt={`${portfolioData.name} profile photo`}
             src={portfolioData.profileImage}
           >
@@ -312,7 +326,7 @@ export default function App() {
           <div className="about-layout">
             <ProfileImage
               className="about-photo"
-              onOpen={() => setPreviewOpen(true)}
+              onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
               alt={`${portfolioData.name} profile portrait`}
               src={portfolioData.profileImage}
             />
@@ -438,6 +452,7 @@ export default function App() {
                 <ExperienceCard
                   item={item}
                   index={index}
+                  onImageOpen={openImagePreview}
                   key={item.id}
                 />
               ))}
@@ -527,21 +542,21 @@ export default function App() {
         </div>
       </footer>
 
-      {previewOpen && (
+      {previewImage && (
         <div
           className="image-modal"
           role="dialog"
           aria-modal="true"
-          aria-label={`${portfolioData.name} profile photo preview`}
+          aria-label={`${previewImage.alt} preview`}
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setPreviewOpen(false);
+            if (event.target === event.currentTarget) setPreviewImage(null);
           }}
         >
           <button
             type="button"
             className="image-modal-close"
-            onClick={() => setPreviewOpen(false)}
-            aria-label="Close profile photo preview"
+            onClick={() => setPreviewImage(null)}
+            aria-label="Close image preview"
           >
             <svg
               aria-hidden="true"
@@ -559,8 +574,8 @@ export default function App() {
           </button>
           <img
             className="image-modal-image"
-            src={portfolioData.profileImage}
-            alt={`${portfolioData.name} profile photo enlarged`}
+            src={previewImage.src}
+            alt={`${previewImage.alt} enlarged`}
             onClick={(event) => event.stopPropagation()}
           />
         </div>

@@ -10,8 +10,9 @@ export const portfolioData = {
   profileImage: "/israel.jpg",
   cvLink: "#",
   socialLinks: [
-    { label: "GitHub", url: "#" },
-    { label: "LinkedIn", url: "#" },
+    { label: "Email", icon: "mail", url: "mailto:israelyihun2@gmail.com" },
+    { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/israel-yihun-578a7b454/" },
+    { label: "Telegram", icon: "telegram", url: "https://t.me/isru_2121" },
   ],
 };
 
@@ -60,7 +61,7 @@ export const experience = [
     endDate: "January 3, 2026",
     location: "",
     description:
-      "Certificate of completion for a one-month React training program covering component-based development, state management, routing, API integration, and responsive design.",
+      "Completed a one-month React training program with practical web development coursework.",
     responsibilities: [
       "Completed four course assignments.",
       "Completed a final project titled doctor-appointment.",
@@ -83,11 +84,11 @@ export const experience = [
     responsibilities: [
       "Organize product information into readable, responsive views.",
       "Create reusable layouts for filtering and product details.",
-      "Check interface behavior across common screen sizes.",
     ],
     technologies: ["JavaScript", "CSS3", "Git"],
     featured: false,
     demo: true,
+    visualIcon: "code",
   },
   {
     id: "demo-records-tool",
@@ -102,11 +103,11 @@ export const experience = [
     responsibilities: [
       "Sketch a simple desktop workflow for browsing and updating records.",
       "Connect interface actions to structured data operations.",
-      "Keep data-entry feedback clear and consistent.",
     ],
     technologies: ["Java", "JavaFX", "MySQL"],
     featured: false,
     demo: true,
+    visualIcon: "database",
   },
 ];
 
