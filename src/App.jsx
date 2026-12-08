@@ -15,6 +15,7 @@ function Icon({ name, size = 20 }) {
     mail: "M4 4h16v16H4zM4 6l8 7 8-7",
     github: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z",
     linkedin: "M5 8h3v11H5zm1.5-1.5A1.75 1.75 0 1 0 6.5 3a1.75 1.75 0 0 0 0 3.5ZM11 8h3v1.5c.42-.8 1.45-1.8 3-1.8 3.2 0 3.8 2.1 3.8 4.9V19h-3v-5.8c0-1.38-.03-3.15-2-3.15-2 0-2.3 1.55-2.3 3.05V19h-3V8Z",
+    telegram: "m21.5 3.5-18.6 7.2c-.8.3-.8 1.4 0 1.7l4.7 1.5 1.8 5.3c.3.8 1.4.9 1.8.2l2.7-4.2 4.9 3.6c.7.5 1.7.1 1.9-.7l3.1-13.2c.2-1-.7-1.8-1.6-1.4ZM8.6 13.5l9.1-6-7.5 7.3-.3 2.7-1.3-4Z",
     graduation: "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.599 9.082a1 1 0 0 0 0 1.834l8.571 3.9a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5",
     brain: "M9.5 4.5A2.5 2.5 0 0 0 7 7v.17A3 3 0 0 0 5 10v.17A3 3 0 0 0 4 15a3 3 0 0 0 5 2.24V6.5A2 2 0 0 0 9.5 4.5ZM14.5 4.5A2.5 2.5 0 0 1 17 7v.17A3 3 0 0 1 19 10v.17A3 3 0 0 1 20 15a3 3 0 0 1-5 2.24V6.5a2 2 0 0 1-.5-2ZM9 8h6M9 12h6M9 16h6",
     lightbulb: "M9 18h6M10 22h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z",
@@ -83,8 +84,8 @@ function ExperienceCard({ item, index }) {
             : "Certificate"}
         </span>
       </div>
-      <div className={`experience-card-main ${item.certificateImage ? "has-certificate" : ""}`}>
-        {item.certificateImage && (
+      <div className="experience-card-main">
+        {item.certificateImage ? (
           <figure className="experience-certificate-preview">
             <img
               src={item.certificateImage}
@@ -92,10 +93,13 @@ function ExperienceCard({ item, index }) {
               loading="eager"
               decoding="async"
             />
-            <figcaption>
-              One-month React training at BiT-CDC, including four assignments and the doctor-appointment final project.
-            </figcaption>
+            <figcaption>Certificate of Completion · BiT-CDC</figcaption>
           </figure>
+        ) : (
+          <div className="experience-demo-visual" aria-hidden="true">
+            <Icon name={item.visualIcon || "code"} size={34} />
+            <span>Sample project</span>
+          </div>
         )}
         <div className="experience-card-details">
           <header className="experience-card-header">
@@ -293,21 +297,6 @@ export default function App() {
                 Download CV
               </a>
             </div>
-            <div className="social-row" aria-label="Social links">
-              {portfolioData.socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.url}
-                  className={social.url === "#" ? "social-link unavailable" : "social-link"}
-                  aria-label={social.url === "#" ? `${social.label} profile link to be added` : social.label}
-                  title={social.url === "#" ? "Link to be added" : social.label}
-                  {...(social.url !== "#" ? { target: "_blank", rel: "noreferrer" } : {})}
-                >
-                  <Icon name={social.label.toLowerCase()} size={18} />
-                  <span>{social.label}</span>
-                </a>
-              ))}
-            </div>
           </div>
           <ProfileImage
             className="profile-frame"
@@ -463,18 +452,18 @@ export default function App() {
               <h2>Let's Work Together</h2>
               <p>I am open to professional collaboration, development opportunities, and interesting projects.</p>
               <div className="contact-cards">
-                <div className="contact-card">
+                <a className="contact-card" href="mailto:israelyihun2@gmail.com">
                   <Icon name="mail" size={20} />
-                  <div><span>Email</span><small>Address to be added</small></div>
-                </div>
-                <div className="contact-card">
+                  <div><span>Email</span><small>israelyihun2@gmail.com</small></div>
+                </a>
+                <a className="contact-card" href="https://www.linkedin.com/in/israel-yihun-578a7b454/" target="_blank" rel="noreferrer">
                   <Icon name="linkedin" size={20} />
-                  <div><span>LinkedIn</span><small>Profile link to be added</small></div>
-                </div>
-                <div className="contact-card">
-                  <Icon name="github" size={20} />
-                  <div><span>GitHub</span><small>Profile link to be added</small></div>
-                </div>
+                  <div><span>LinkedIn</span><small>Israel Yihun</small></div>
+                </a>
+                <a className="contact-card" href="https://t.me/isru_2121" target="_blank" rel="noreferrer">
+                  <Icon name="telegram" size={20} />
+                  <div><span>Telegram</span><small>@isru_2121</small></div>
+                </a>
               </div>
             </div>
 
@@ -513,6 +502,21 @@ export default function App() {
           <div>
             <a className="footer-brand" href="#home">{portfolioData.name}</a>
             <p>AI Enthusiast & Software Developer</p>
+            <div className="footer-socials" aria-label="Social links">
+              {portfolioData.socialLinks.map((social) => (
+                <a
+                  className="footer-social-link"
+                  key={social.label}
+                  href={social.url}
+                  aria-label={social.label}
+                  title={social.label}
+                  {...(social.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}
+                >
+                  <Icon name={social.icon} size={18} />
+                  <span>{social.label}</span>
+                </a>
+              ))}
+            </div>
           </div>
           <nav aria-label="Footer navigation">
             {navItems.slice(0, 5).map((item) => (
