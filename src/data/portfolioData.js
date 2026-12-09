@@ -72,44 +72,6 @@ export const experience = [
     demo: false,
     certificateImage,
   },
-  {
-    id: "demo-product-dashboard",
-    organization: "Demo Project: Product Dashboard",
-    role: "UI Developer — Sample Experience",
-    category: "Demo Technical Project",
-    startDate: "2024",
-    endDate: "2025",
-    location: "",
-    description:
-      "Sample scenario for a compact catalog dashboard focused on product discovery and straightforward administration.",
-    responsibilities: [
-      "Organize product information into readable, responsive views.",
-      "Create reusable layouts for filtering and product details.",
-    ],
-    technologies: ["JavaScript", "CSS3", "Git"],
-    featured: false,
-    demo: true,
-    visualIcon: "code",
-  },
-  {
-    id: "demo-records-tool",
-    organization: "Demo Project: Records Management Tool",
-    role: "Java Application Developer — Sample Experience",
-    category: "Demo Technical Project",
-    startDate: "2023",
-    endDate: "2024",
-    location: "",
-    description:
-      "Sample scenario for a desktop records tool that organizes structured information and common data-entry tasks.",
-    responsibilities: [
-      "Sketch a simple desktop workflow for browsing and updating records.",
-      "Connect interface actions to structured data operations.",
-    ],
-    technologies: ["Java", "JavaFX", "MySQL"],
-    featured: false,
-    demo: true,
-    visualIcon: "database",
-  },
 ];
 
 export const projects = [
