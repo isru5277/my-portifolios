@@ -62,15 +62,11 @@ const technologyIconPaths = {
   MySQL: "mysql/mysql-original.svg",
 };
 const profileCodeLines = [
-  { key: '"role"', value: '" Frontend Developer"', suffix: "," },
-  { key: '"focus"', value: '"Aspiring Full Stack Developer"', suffix: "," },
-  { key: '"education"', value: '"Software Engineering Student"', suffix: "," },
-  { key: '"goal"', value: '"Digital solutions for traditional systems"', suffix: "" },
+  { key: '"role"', value: '"Frontend Developer"' },
+  { key: '"focus"', value: '"Aspiring Full Stack Developer"' },
+  { key: '"education"', value: '"Software Engineering Student"' },
+  { key: '"goal"', value: '"Digital solutions for traditional systems"' },
 ];
-const profileCodeCharacterCount = profileCodeLines.reduce(
-  (total, line) => total + line.key.length + 2 + line.value.length + line.suffix.length,
-  0
-);
 
 function ExperienceCard({ item, index, onImageOpen }) {
   const demoCount = orderedExperience.filter((experienceItem) => experienceItem.demo).length;
@@ -184,80 +180,64 @@ function ProfileImage({ className, onOpen, alt, children, src }) {
 }
 
 function ProfileCode() {
-  const [typedCharacters, setTypedCharacters] = useState(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? profileCodeCharacterCount : 0
-  );
+  const [lineIndex, setLineIndex] = useState(0);
+  const [characterIndex, setCharacterIndex] = useState(0);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    if (typedCharacters >= profileCodeCharacterCount) return undefined;
+    if (reducedMotion) {
+      setLineIndex(profileCodeLines.length);
+      return undefined;
+    }
 
+    if (lineIndex >= profileCodeLines.length) return undefined;
+
+    const line = `${profileCodeLines[lineIndex].key}: ${profileCodeLines[lineIndex].value},`;
     const timeoutId = window.setTimeout(() => {
-      setTypedCharacters((current) => current + 1);
-    }, 24);
+      if (characterIndex < line.length) {
+        setCharacterIndex((current) => current + 1);
+      } else {
+        setCharacterIndex(0);
+        setLineIndex((current) => current + 1);
+      }
+    }, characterIndex < line.length ? 28 : 320);
 
     return () => window.clearTimeout(timeoutId);
-  }, [typedCharacters]);
+  }, [characterIndex, lineIndex, reducedMotion]);
+
+  const visibleLines = reducedMotion
+    ? profileCodeLines
+    : profileCodeLines.slice(0, lineIndex);
 
   return (
-    <div className="hero-code-card">
-      <div className="hero-code-title">
-        <span className="code-window-dots" aria-hidden="true"><i /><i /><i /></span>
+    <div className="profile-code-card" aria-label="Developer profile information">
+      <div className="profile-code-header">
+        <span className="profile-code-dots" aria-hidden="true"><i /><i /><i /></span>
         <code>profile.json</code>
       </div>
-      <div
-        className="hero-code-content"
-        role="img"
-        aria-label='Profile JSON. Role: Frontend Developer. Focus: Aspiring Full Stack Developer. Education: Software Engineering Student. Goal: Digital solutions for traditional systems.'
-      >
-        <div aria-hidden="true">
-          <span className="hero-json-brace">{"{"}</span>
-          {profileCodeLines.map((line, index) => {
-            const charactersBeforeLine = profileCodeLines
-              .slice(0, index)
-              .reduce(
-                (total, previousLine) =>
-                  total +
-                  previousLine.key.length +
-                  2 +
-                  previousLine.value.length +
-                  previousLine.suffix.length,
-                0
-              );
-            const lineCharacterCount =
-              line.key.length + 2 + line.value.length + line.suffix.length;
-            const visibleCharacters = Math.max(
-              0,
-              Math.min(lineCharacterCount, typedCharacters - charactersBeforeLine)
-            );
-
-            if (visibleCharacters === 0) return null;
-
-            const visibleKeyLength = Math.min(visibleCharacters, line.key.length);
-            let remainingCharacters = Math.max(0, visibleCharacters - line.key.length);
-            const visibleSeparator = ": ".slice(0, remainingCharacters);
-            remainingCharacters = Math.max(0, remainingCharacters - 2);
-            const visibleValueLength = Math.min(remainingCharacters, line.value.length);
-            remainingCharacters = Math.max(0, remainingCharacters - line.value.length);
-            const visibleSuffix = line.suffix.slice(0, remainingCharacters);
-            const showCaret =
-              visibleCharacters < lineCharacterCount ||
-              (index === profileCodeLines.length - 1 &&
-                typedCharacters >= profileCodeCharacterCount);
-
-            return (
-              <div key={line.key}>
-                <span className="hero-json-key">{line.key.slice(0, visibleKeyLength)}</span>
-                {visibleSeparator}
-                <span className="hero-json-value">{line.value.slice(0, visibleValueLength)}</span>
-                {visibleSuffix}
-                {showCaret && <span className="typing-caret" />}
-              </div>
-            );
-          })}
-          {typedCharacters >= profileCodeCharacterCount && (
-            <span className="hero-json-brace">{"}"}</span>
-          )}
-        </div>
+      <div className="profile-code-body" aria-hidden="true">
+        <span className="json-brace">{"{"}</span>
+        {visibleLines.map((line, index) => (
+          <div className="json-line" key={line.key}>
+            <span className="json-key">{line.key}</span>
+            <span>: </span>
+            <span className="json-value">{line.value}</span>
+            {index < profileCodeLines.length - 1 ? "," : ""}
+          </div>
+        ))}
+        {!reducedMotion && lineIndex < profileCodeLines.length && (() => {
+          const line = profileCodeLines[lineIndex];
+          const fullLine = `${line.key}: ${line.value}${lineIndex < profileCodeLines.length - 1 ? "," : ""}`;
+          return (
+            <div className="json-line typing-line">
+              {fullLine.slice(0, characterIndex)}
+              <span className="typing-caret" />
+            </div>
+          );
+        })()}
+        {(reducedMotion || lineIndex >= profileCodeLines.length) && (
+          <span className="json-brace">{"}"}</span>
+        )}
       </div>
     </div>
   );
@@ -387,33 +367,21 @@ export default function App() {
       <main>
         <section id="home" className="hero section">
           <div className="hero-copy">
-            <p className="hero-kicker"><span className="availability-dot" /> Open to opportunities</p>
-            <p className="hero-greeting">Hi, I&apos;m</p>
-            <h1>Israel Yihun.</h1>
+            <p className="eyebrow">Hello, I'm</p>
+            <h1>{portfolioData.name}</h1>
+            <p className="hero-headline">{portfolioData.headline}</p>
             <ProfileCode />
             <p className="hero-introduction">{portfolioData.introduction}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">
-                Explore My Projects <span aria-hidden="true">↗</span>
+              <a className="button button-primary" href="#projects">View My Projects</a>
+              <a
+                className="button button-secondary"
+                href={portfolioData.cvLink}
+                title={portfolioData.cvLink === "#" ? "CV link to be added" : "Download CV"}
+              >
+                Download CV
               </a>
-              <a className="button button-secondary" href="#contact">Contact Me</a>
             </div>
-            <nav className="hero-socials" aria-label="Social links">
-              {portfolioData.socialLinks
-                .filter((social) => ["github", "linkedin", "mail"].includes(social.icon))
-                .map((social) => (
-                  <a
-                    className="hero-social-link"
-                    key={social.label}
-                    href={social.url}
-                    aria-label={social.label}
-                    title={social.label}
-                    {...(social.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
-                    <Icon name={social.icon} size={19} />
-                  </a>
-                ))}
-            </nav>
           </div>
         </section>
 
