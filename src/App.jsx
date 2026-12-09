@@ -297,9 +297,23 @@ export default function App() {
       <main>
         <section id="home" className="hero section">
           <div className="hero-copy">
-            <p className="hero-kicker"><span className="availability-dot" /> Software Engineering Student</p>
-            <h1>Hi, I&apos;m <span>Israel Yihun.</span></h1>
-            <p className="hero-headline">{portfolioData.headline}</p>
+            <p className="hero-kicker"><span className="availability-dot" /> Open to opportunities</p>
+            <p className="hero-greeting">Hi, I&apos;m</p>
+            <h1>Israel Yihun.</h1>
+            <div className="hero-code-card" aria-label="Profile details">
+              <div className="hero-code-title">
+                <span className="code-window-dots" aria-hidden="true"><i /><i /><i /></span>
+                <code>profile.json</code>
+              </div>
+              <div className="hero-code-content">
+                <span className="hero-json-brace">{"{"}</span>
+                <div><span className="hero-json-key">&quot;role&quot;</span>: <span className="hero-json-value">&quot;Full Stack Developer&quot;</span>,</div>
+                <div><span className="hero-json-key">&quot;focus&quot;</span>: <span className="hero-json-value">&quot;Aspiring Frontend Developer&quot;</span>,</div>
+                <div><span className="hero-json-key">&quot;education&quot;</span>: <span className="hero-json-value">&quot;Software Engineering Student&quot;</span>,</div>
+                <div><span className="hero-json-key">&quot;goal&quot;</span>: <span className="hero-json-value">&quot;Digital solutions for traditional systems&quot;</span></div>
+                <span className="hero-json-brace">{"}"}</span>
+              </div>
+            </div>
             <p className="hero-introduction">{portfolioData.introduction}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
