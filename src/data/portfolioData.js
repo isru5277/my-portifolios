@@ -4,12 +4,13 @@ import certificateImage from "../assets/certificate.jpg";
 export const portfolioData = {
   name: "Israel Yihun",
   shortName: "Israel",
-  headline: "AI Enthusiast & Software Developer",
+  headline: "Aspiring Frontend Developer",
   introduction:
-    "I build responsive, accessible web applications and practical database-driven systems, with a growing focus on artificial intelligence.",
+    "I’m a Software Engineering student, passionate about finding digital solutions to traditional problems and building responsive, full-stack experiences.",
   profileImage: "/israel.jpg",
   cvLink: "#",
   socialLinks: [
+    { label: "GitHub", icon: "github", url: "https://github.com/isru5277" },
     { label: "Email", icon: "mail", url: "mailto:israelyihun2@gmail.com" },
     { label: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/israel-yihun-578a7b454/" },
     { label: "Telegram", icon: "telegram", url: "https://t.me/isru_2121" },

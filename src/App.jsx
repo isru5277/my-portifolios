@@ -297,29 +297,53 @@ export default function App() {
       <main>
         <section id="home" className="hero section">
           <div className="hero-copy">
-            <p className="eyebrow">Hello, I'm</p>
-            <h1>{portfolioData.name}</h1>
+            <p className="hero-kicker"><span className="availability-dot" /> Software Engineering Student</p>
+            <h1>Hi, I&apos;m <span>Israel Yihun.</span></h1>
             <p className="hero-headline">{portfolioData.headline}</p>
             <p className="hero-introduction">{portfolioData.introduction}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">View My Projects</a>
-              <a
-                className="button button-secondary"
-                href={portfolioData.cvLink}
-                title={portfolioData.cvLink === "#" ? "CV link to be added" : "Download CV"}
-              >
-                Download CV
+              <a className="button button-primary" href="#projects">
+                Explore My Projects <span aria-hidden="true">↗</span>
               </a>
+              <a className="button button-secondary" href="#contact">Contact Me</a>
+            </div>
+            <nav className="hero-socials" aria-label="Social links">
+              {portfolioData.socialLinks
+                .filter((social) => ["github", "linkedin", "mail"].includes(social.icon))
+                .map((social) => (
+                  <a
+                    className="hero-social-link"
+                    key={social.label}
+                    href={social.url}
+                    aria-label={social.label}
+                    title={social.label}
+                    {...(social.url.startsWith("https://") ? { target: "_blank", rel: "noreferrer" } : {})}
+                  >
+                    <Icon name={social.icon} size={19} />
+                  </a>
+                ))}
+            </nav>
+          </div>
+          <div className="hero-visual">
+            <div className="hero-visual-glow" aria-hidden="true" />
+            <div className="hero-visual-ring" aria-hidden="true" />
+            <ProfileImage
+              className="profile-frame"
+              onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
+              alt={`${portfolioData.name} profile photo`}
+              src={portfolioData.profileImage}
+            >
+              <div className="profile-accent" />
+            </ProfileImage>
+            <span className="tech-badge tech-badge-react"><span className="tech-mark">R</span> React</span>
+            <span className="tech-badge tech-badge-js"><span className="tech-mark">JS</span> JavaScript</span>
+            <span className="tech-badge tech-badge-html"><span className="tech-mark">5</span> HTML</span>
+            <span className="tech-badge tech-badge-css"><span className="tech-mark">3</span> CSS</span>
+            <div className="hero-image-caption">
+              <span className="caption-sparkle" aria-hidden="true">✦</span>
+              <span>Curious mind. Thoughtful code.</span>
             </div>
           </div>
-          <ProfileImage
-            className="profile-frame"
-            onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
-            alt={`${portfolioData.name} profile photo`}
-            src={portfolioData.profileImage}
-          >
-            <div className="profile-accent" />
-          </ProfileImage>
         </section>
 
         <section id="about" className="section">
@@ -511,7 +535,7 @@ export default function App() {
         <div className="footer-inner">
           <div>
             <a className="footer-brand" href="#home">{portfolioData.name}</a>
-            <p>AI Enthusiast & Software Developer</p>
+            <p>{portfolioData.headline}</p>
             <div className="footer-socials" aria-label="Social links">
               {portfolioData.socialLinks.map((social) => (
                 <a
