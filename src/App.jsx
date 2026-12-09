@@ -61,6 +61,16 @@ const technologyIconPaths = {
   JavaFX: "java/java-original.svg",
   MySQL: "mysql/mysql-original.svg",
 };
+const profileCodeLines = [
+  { key: '"role"', value: '" Frontend Developer"', suffix: "," },
+  { key: '"focus"', value: '"Aspiring Full Stack Developer"', suffix: "," },
+  { key: '"education"', value: '"Software Engineering Student"', suffix: "," },
+  { key: '"goal"', value: '"Digital solutions for traditional systems"', suffix: "" },
+];
+const profileCodeCharacterCount = profileCodeLines.reduce(
+  (total, line) => total + line.key.length + 2 + line.value.length + line.suffix.length,
+  0
+);
 
 function ExperienceCard({ item, index, onImageOpen }) {
   const demoCount = orderedExperience.filter((experienceItem) => experienceItem.demo).length;
@@ -170,6 +180,86 @@ function ProfileImage({ className, onOpen, alt, children, src }) {
         decoding="async"
       />
     </button>
+  );
+}
+
+function ProfileCode() {
+  const [typedCharacters, setTypedCharacters] = useState(() =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? profileCodeCharacterCount : 0
+  );
+
+  useEffect(() => {
+    if (typedCharacters >= profileCodeCharacterCount) return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      setTypedCharacters((current) => current + 1);
+    }, 24);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [typedCharacters]);
+
+  return (
+    <div className="hero-code-card">
+      <div className="hero-code-title">
+        <span className="code-window-dots" aria-hidden="true"><i /><i /><i /></span>
+        <code>profile.json</code>
+      </div>
+      <div
+        className="hero-code-content"
+        role="img"
+        aria-label='Profile JSON. Role: Frontend Developer. Focus: Aspiring Full Stack Developer. Education: Software Engineering Student. Goal: Digital solutions for traditional systems.'
+      >
+        <div aria-hidden="true">
+          <span className="hero-json-brace">{"{"}</span>
+          {profileCodeLines.map((line, index) => {
+            const charactersBeforeLine = profileCodeLines
+              .slice(0, index)
+              .reduce(
+                (total, previousLine) =>
+                  total +
+                  previousLine.key.length +
+                  2 +
+                  previousLine.value.length +
+                  previousLine.suffix.length,
+                0
+              );
+            const lineCharacterCount =
+              line.key.length + 2 + line.value.length + line.suffix.length;
+            const visibleCharacters = Math.max(
+              0,
+              Math.min(lineCharacterCount, typedCharacters - charactersBeforeLine)
+            );
+
+            if (visibleCharacters === 0) return null;
+
+            const visibleKeyLength = Math.min(visibleCharacters, line.key.length);
+            let remainingCharacters = Math.max(0, visibleCharacters - line.key.length);
+            const visibleSeparator = ": ".slice(0, remainingCharacters);
+            remainingCharacters = Math.max(0, remainingCharacters - 2);
+            const visibleValueLength = Math.min(remainingCharacters, line.value.length);
+            remainingCharacters = Math.max(0, remainingCharacters - line.value.length);
+            const visibleSuffix = line.suffix.slice(0, remainingCharacters);
+            const showCaret =
+              visibleCharacters < lineCharacterCount ||
+              (index === profileCodeLines.length - 1 &&
+                typedCharacters >= profileCodeCharacterCount);
+
+            return (
+              <div key={line.key}>
+                <span className="hero-json-key">{line.key.slice(0, visibleKeyLength)}</span>
+                {visibleSeparator}
+                <span className="hero-json-value">{line.value.slice(0, visibleValueLength)}</span>
+                {visibleSuffix}
+                {showCaret && <span className="typing-caret" />}
+              </div>
+            );
+          })}
+          {typedCharacters >= profileCodeCharacterCount && (
+            <span className="hero-json-brace">{"}"}</span>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -300,20 +390,7 @@ export default function App() {
             <p className="hero-kicker"><span className="availability-dot" /> Open to opportunities</p>
             <p className="hero-greeting">Hi, I&apos;m</p>
             <h1>Israel Yihun.</h1>
-            <div className="hero-code-card" aria-label="Profile details">
-              <div className="hero-code-title">
-                <span className="code-window-dots" aria-hidden="true"><i /><i /><i /></span>
-                <code>profile.json</code>
-              </div>
-              <div className="hero-code-content">
-                <span className="hero-json-brace">{"{"}</span>
-                <div><span className="hero-json-key">&quot;role&quot;</span>: <span className="hero-json-value">&quot;Full Stack Developer&quot;</span>,</div>
-                <div><span className="hero-json-key">&quot;focus&quot;</span>: <span className="hero-json-value">&quot;Aspiring Frontend Developer&quot;</span>,</div>
-                <div><span className="hero-json-key">&quot;education&quot;</span>: <span className="hero-json-value">&quot;Software Engineering Student&quot;</span>,</div>
-                <div><span className="hero-json-key">&quot;goal&quot;</span>: <span className="hero-json-value">&quot;Digital solutions for traditional systems&quot;</span></div>
-                <span className="hero-json-brace">{"}"}</span>
-              </div>
-            </div>
+            <ProfileCode />
             <p className="hero-introduction">{portfolioData.introduction}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
@@ -338,26 +415,6 @@ export default function App() {
                 ))}
             </nav>
           </div>
-          <div className="hero-visual">
-            <div className="hero-visual-glow" aria-hidden="true" />
-            <div className="hero-visual-ring" aria-hidden="true" />
-            <ProfileImage
-              className="profile-frame"
-              onOpen={() => openImagePreview(portfolioData.profileImage, `${portfolioData.name} profile photo`)}
-              alt={`${portfolioData.name} profile photo`}
-              src={portfolioData.profileImage}
-            >
-              <div className="profile-accent" />
-            </ProfileImage>
-            <span className="tech-badge tech-badge-react"><span className="tech-mark">R</span> React</span>
-            <span className="tech-badge tech-badge-js"><span className="tech-mark">JS</span> JavaScript</span>
-            <span className="tech-badge tech-badge-html"><span className="tech-mark">5</span> HTML</span>
-            <span className="tech-badge tech-badge-css"><span className="tech-mark">3</span> CSS</span>
-            <div className="hero-image-caption">
-              <span className="caption-sparkle" aria-hidden="true">✦</span>
-              <span>Curious mind. Thoughtful code.</span>
-            </div>
-          </div>
         </section>
 
         <section id="about" className="section">
@@ -376,7 +433,7 @@ export default function App() {
                 <p>Hello! I'm Israel, a fourth-year Software Engineering student at Bahir Dar University and an aspiring Frontend Developer.</p>
                 <p>I enjoy transforming ideas into functional, user-friendly, and visually appealing web experiences. I am passionate about building responsive interfaces, solving problems, and continuously improving my software development skills.</p>
                 <p>I consider myself a problem solver who enjoys learning new technologies, exploring creative solutions, and turning challenges into opportunities to grow.</p>
-                <p>My goal is to become a skilled software engineer who builds meaningful digital solutions that solve real-world problems.</p>
+                <p>My goal is to become a skilled full stack developer who builds meaningful digital solutions that solve real-world problems.</p>
               </div>
 
               <div className="about-highlights" aria-label="Professional information highlights">
