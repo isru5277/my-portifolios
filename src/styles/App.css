@@ -175,7 +175,7 @@ a {
 .section {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 96px 24px;
+  padding: 64px 24px;
 }
 
 .hero {
@@ -184,6 +184,12 @@ a {
   grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
   align-items: center;
   gap: 72px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
 }
 
 .eyebrow {
@@ -373,7 +379,7 @@ a {
 
 .section-heading {
   max-width: 680px;
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 
 .section-heading h2,
@@ -469,7 +475,7 @@ a {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .about-highlight {
@@ -575,7 +581,7 @@ a {
 }
 
 .experience-heading {
-  margin-bottom: 42px;
+  margin-bottom: 24px;
 }
 
 .experience-heading h2 {
@@ -604,7 +610,7 @@ a {
 .experience-main-content {
   display: grid;
   justify-items: center;
-  gap: 30px;
+  gap: 18px;
 }
 
 .experience-card-main {
@@ -1308,11 +1314,12 @@ footer {
     min-height: auto;
     grid-template-columns: 1fr;
     gap: 48px;
-    padding-top: 64px;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .section {
-    padding: 72px 16px;
+    padding: 48px 16px;
   }
 
   .contact-layout {
@@ -1338,6 +1345,14 @@ footer {
 }
 
 @media (max-width: 560px) {
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  .section {
+    padding: 40px 16px;
+  }
+
   .brand-mark {
     width: 34px;
     height: 34px;
