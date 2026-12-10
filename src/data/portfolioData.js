@@ -34,7 +34,6 @@ export const skills = [
     technologies: [
       { name: "Java", icon: "java/java-original.svg" },
       { name: "JavaFX", icon: null },
-      { name: "REST APIs", icon: null },
     ],
   },
   {
