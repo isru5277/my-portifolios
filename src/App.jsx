@@ -268,7 +268,7 @@ export default function App() {
         <section id="experience" className="section experience-section">
           <div className="experience-main-content">
             <div className="section-heading experience-heading">
-              <p className="eyebrow">experiance</p>
+              <p className="eyebrow">Experience</p>
              
               
             </div>

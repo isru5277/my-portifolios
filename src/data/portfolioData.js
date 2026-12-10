@@ -4,7 +4,7 @@ import certificateImage from "../assets/certificate.jpg";
 export const portfolioData = {
   name: "Israel Yihun",
   shortName: "Israel",
-  headline: "Aspiring Frontend Developer",
+  headline: " Frontend Developer",
   introduction:
     "I’m a Software Engineering student, passionate about finding digital solutions to traditional problems and building responsive, full-stack experiences.",
   profileImage: "/israel.jpg",
