@@ -163,7 +163,7 @@ export default function App() {
 
             <div className="about-content">
               <p className="eyebrow">About Me</p>
-              <h2>Who Am I?</h2>
+              <h3>Who Am I?</h3>
               <div className="about-introduction">
                 <p>Hello! I'm Israel, a fourth-year Software Engineering student at Bahir Dar University and an aspiring Frontend Developer.</p>
                 <p>I enjoy transforming ideas into functional, user-friendly, and visually appealing web experiences. I am passionate about building responsive interfaces, solving problems, and continuously improving my software development skills.</p>
@@ -197,7 +197,7 @@ export default function App() {
         <section id="skills" className="section">
           <div className="section-heading">
             <p className="eyebrow">Capabilities</p>
-            <h2>Technical skills</h2>
+            <h3>Technical skills</h3>
           </div>
           <div className="skills-grid">
             {skills.map((category) => (
@@ -227,7 +227,7 @@ export default function App() {
         <section id="projects" className="section">
           <div className="section-heading">
             <p className="eyebrow">Selected work</p>
-            <h2>Projects</h2>
+            <h3>Projects</h3>
           </div>
           <div className="projects-grid">
             {projects.map((project, index) => (
@@ -290,7 +290,7 @@ export default function App() {
           <div className="contact-layout">
             <div className="contact-intro">
               <p className="eyebrow">Contact</p>
-              <h2>Let's Work Together</h2>
+              <h3>Let's Work Together</h3>
               <p>I am open to professional collaboration, development opportunities, and interesting projects.</p>
               <div className="contact-cards">
                 <a className="contact-card" href="mailto:israelyihun2@gmail.com">
