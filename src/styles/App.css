@@ -204,9 +204,9 @@ section[id] {
 .hero h1 {
   margin: 0;
   max-width: 750px;
-  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
 }
 
 .hero-headline {
@@ -451,7 +451,7 @@ section[id] {
   outline-offset: 3px;
 }
 
-.about-content h3 {
+.about-content h2 {
   margin: 0 0 22px;
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
   line-height: 1.05;
@@ -1359,7 +1359,7 @@ footer {
   }
 
   .hero h1 {
-    font-size: 2.4rem;
+    font-size: 2.55rem;
   }
 
   .hero-actions {
