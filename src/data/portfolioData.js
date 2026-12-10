@@ -60,12 +60,8 @@ export const experience = [
     startDate: "December 2, 2025",
     endDate: "January 3, 2026",
     location: "",
-    description:
-      "Completed a one-month React training program with practical web development coursework.",
-    responsibilities: [
-      "Completed four course assignments.",
-      "Completed a final project titled doctor-appointment.",
-    ],
+    description: "",
+    responsibilities: [],
     technologies: ["React", "Routing", "API Integration", "Responsive Design"],
     featured: true,
     demo: false,

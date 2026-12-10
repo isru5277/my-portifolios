@@ -753,7 +753,7 @@ a {
 
 .experience-title-group h3 {
   margin: 0;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
   line-height: 1.3;
   letter-spacing: -0.025em;
 }

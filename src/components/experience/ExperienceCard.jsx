@@ -87,12 +87,14 @@ export default function ExperienceCard({ item, index, onImageOpen, orderedExperi
             </span>
             {item.location && <span className="experience-location">{item.location}</span>}
           </div>
-          <p className="experience-description">{item.description}</p>
-          <ul className="experience-responsibilities">
-            {item.responsibilities.map((responsibility) => (
-              <li key={responsibility}>{responsibility}</li>
-            ))}
-          </ul>
+          {item.description && <p className="experience-description">{item.description}</p>}
+          {item.responsibilities?.length > 0 && (
+            <ul className="experience-responsibilities">
+              {item.responsibilities.map((responsibility) => (
+                <li key={responsibility}>{responsibility}</li>
+              ))}
+            </ul>
+          )}
           <div className="experience-technologies" aria-label={`Technologies for ${item.role}`}>
             {item.technologies.map((technology) => (
               <span className="experience-technology" key={technology}>
