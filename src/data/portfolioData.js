@@ -91,24 +91,4 @@ export const projects = [
     demo: "https://docter-appointment.vercel.app/",
     featured: true,
   },
-  {
-    title: "Hospital Management Desktop App",
-    description:
-      "A JavaFX and MySQL application for managing patient appointments, records, and billing.",
-    image: null,
-    technologyNames: ["Java", "JavaFX", "MySQL"],
-    github: "#",
-    demo: "#",
-    featured: false,
-  },
-  {
-    title: "Task & Team Tracker",
-    description:
-      "A project management interface for organizing tasks, statuses, and team workflows.",
-    image: null,
-    technologyNames: ["React", "JavaScript", "CSS3"],
-    github: "#",
-    demo: "#",
-    featured: false,
-  },
 ];
