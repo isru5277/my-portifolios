@@ -196,7 +196,8 @@ export default function App() {
               <a
                 className="button button-secondary"
                 href={portfolioData.cvLink}
-                title={portfolioData.cvLink === "#" ? "CV link to be added" : "Download CV"}
+                download="Israel-Yihun-CV.pdf"
+                title="Download CV"
               >
                 Download CV
               </a>

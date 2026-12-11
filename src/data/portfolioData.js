@@ -9,7 +9,7 @@ export const portfolioData = {
   introduction:
     "I’m a Software Engineering student, passionate about finding digital solutions to traditional problems and building responsive, full-stack experiences.",
   profileImage: "/israel.jpg",
-  cvLink: "#",
+  cvLink: "/Israel-Yihun-CV.pdf",
   socialLinks: [
     { label: "GitHub", icon: "github", url: "https://github.com/isru5277" },
     { label: "Email", icon: "mail", url: "mailto:israelyihun2@gmail.com" },
