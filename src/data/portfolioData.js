@@ -71,6 +71,16 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Ghion Attendance",
+    description:
+      "A web-based school attendance management system designed to simplify student attendance tracking and school administration.",
+    image: null,
+    technologyNames: ["React", "React Router", "Vite"],
+    github: "https://github.com/isru5277/school-attendance-tracker",
+    demo: "https://ghion-attendance.vercel.app",
+    featured: true,
+  },
+  {
     title: "Doctor Appointment System",
     description:
       "A React application for patient registration, appointment booking, and patient and doctor dashboards.",
