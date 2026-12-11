@@ -1,4 +1,5 @@
 import doctorAppointmentImage from "../assets/doctor.png";
+import ghionAttendanceImage from "../assets/image.png";
 import certificateImage from "../assets/certificate.jpg";
 
 export const portfolioData = {
@@ -74,7 +75,7 @@ export const projects = [
     title: "Ghion Attendance",
     description:
       "A web-based school attendance management system designed to simplify student attendance tracking and school administration.",
-    image: null,
+    image: ghionAttendanceImage,
     technologyNames: ["React", "React Router", "Vite"],
     github: "https://github.com/isru5277/school-attendance-tracker",
     demo: "https://ghion-attendance.vercel.app",
