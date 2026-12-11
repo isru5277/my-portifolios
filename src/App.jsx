@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import emailjs from "@emailjs/browser";
 import "./styles/App.css";
 import { experience, portfolioData, projects, skills } from "./data/portfolioData";
 import Icon from "./components/common/Icon";
@@ -66,19 +67,70 @@ export default function App() {
 
   const openImagePreview = (src, alt) => setPreviewImage({ src, alt });
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSubmitting(true);
     setFormStatus({ type: "", message: "" });
-    window.setTimeout(() => {
-      setSubmitting(false);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const name = formData.get("fullName").trim();
+    const email = formData.get("email").trim();
+    const subject = formData.get("subject").trim();
+    const message = formData.get("message").trim();
+    const validationRules = [
+      ["fullName", name, 2, "Please enter your name (at least 2 characters)."],
+      ["email", email, 1, "Please enter your email address."],
+      ["subject", subject, 3, "Please enter a subject (at least 3 characters)."],
+      ["message", message, 10, "Please enter a message (at least 10 characters)."],
+    ];
+
+    validationRules.forEach(([fieldName, value, minLength, errorMessage]) => {
+      form.elements.namedItem(fieldName).setCustomValidity(
+        value.length < minLength ? errorMessage : ""
+      );
+    });
+
+    if (!form.reportValidity()) return;
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setFormStatus({
+        type: "error",
+        message: "The contact form is not configured yet. Please email israelyihun2@gmail.com directly.",
+      });
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: name,
+          reply_to: email,
+          subject,
+          message,
+        },
+        { publicKey }
+      );
+      form.reset();
       setFormStatus({
         type: "success",
-        message:
-          "Thank you. This portfolio form is not connected to a mail service. Please use a direct contact option when available.",
+        message: "Your message has been sent successfully. Thank you for getting in touch!",
       });
-      event.target.reset();
-    }, 600);
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setFormStatus({
+        type: "error",
+        message: "Your message could not be sent. Please try again or email israelyihun2@gmail.com directly.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -312,26 +364,31 @@ export default function App() {
               <div className="field-row">
                 <div className="field">
                   <label htmlFor="full-name">Full name</label>
-                  <input id="full-name" name="fullName" type="text" autoComplete="name" required />
+                  <input id="full-name" name="fullName" type="text" autoComplete="name" minLength="2" maxLength="100" onInput={(event) => event.currentTarget.setCustomValidity("")} required />
                 </div>
                 <div className="field">
                   <label htmlFor="email">Email address</label>
-                  <input id="email" name="email" type="email" autoComplete="email" required />
+                  <input id="email" name="email" type="email" autoComplete="email" maxLength="254" onInput={(event) => event.currentTarget.setCustomValidity("")} required />
                 </div>
               </div>
               <div className="field">
                 <label htmlFor="subject">Subject</label>
-                <input id="subject" name="subject" type="text" required />
+                <input id="subject" name="subject" type="text" minLength="3" maxLength="150" onInput={(event) => event.currentTarget.setCustomValidity("")} required />
               </div>
               <div className="field">
                 <label htmlFor="message">Message</label>
-                <textarea id="message" name="message" rows="5" required />
+                <textarea id="message" name="message" rows="5" minLength="10" maxLength="5000" onInput={(event) => event.currentTarget.setCustomValidity("")} required />
               </div>
               <button className="button button-primary submit-button" type="submit" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}
               </button>
               {formStatus.message && (
-                <p className={`form-status ${formStatus.type}`} role="status">{formStatus.message}</p>
+                <p
+                  className={`form-status ${formStatus.type}`}
+                  role={formStatus.type === "error" ? "alert" : "status"}
+                >
+                  {formStatus.message}
+                </p>
               )}
             </form>
           </div>
