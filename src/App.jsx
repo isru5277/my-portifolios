@@ -218,7 +218,7 @@ export default function App() {
               <p className="eyebrow">About Me</p>
               <h3>Who Am I?</h3>
               <div className="about-introduction">
-                <p>Hello! I'm Israel, a fourth-year Software Engineering student at Bahir Dar University and an aspiring Frontend Developer.</p>
+                <p>I'm Israel, a fourth-year Software Engineering student at Bahir Dar University.</p>
                 <p>I enjoy transforming ideas into functional, user-friendly, and visually appealing web experiences. I am passionate about building responsive interfaces, solving problems, and continuously improving my software development skills.</p>
                 <p>I consider myself a problem solver who enjoys learning new technologies, exploring creative solutions, and turning challenges into opportunities to grow.</p>
                 <p>My goal is to become a skilled full stack developer who builds meaningful digital solutions that solve real-world problems.</p>
