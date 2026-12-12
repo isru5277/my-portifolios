@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./styles/App.css";
 import { experience, portfolioData, projects, skills } from "./data/portfolioData";
@@ -19,6 +19,7 @@ export default function App() {
   const [previewImage, setPreviewImage] = useState(null);
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const submissionInProgress = useRef(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -69,6 +70,8 @@ export default function App() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submissionInProgress.current) return;
+
     setFormStatus({ type: "", message: "" });
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -103,6 +106,7 @@ export default function App() {
       return;
     }
 
+    submissionInProgress.current = true;
     setSubmitting(true);
 
     try {
@@ -129,6 +133,7 @@ export default function App() {
         message: "Your message could not be sent. Please try again or email israelyihun2@gmail.com directly.",
       });
     } finally {
+      submissionInProgress.current = false;
       setSubmitting(false);
     }
   };
