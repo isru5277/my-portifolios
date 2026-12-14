@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./styles/App.css";
 import { experience, portfolioData, projects, skills } from "./data/portfolioData";
@@ -12,7 +12,7 @@ const orderedExperience = [...experience].sort(
   (first, second) => Date.parse(second.startDate) - Date.parse(first.startDate)
 );
 
-function ProjectImage({ project, index }) {
+function ProjectImage({ project, index, onImageOpen }) {
   const className = `project-image project-image-${index + 1} ${project.image ? "has-thumbnail" : ""}`;
   const content = project.image ? (
     <img className="project-thumbnail" src={project.image} alt={`${project.title} screenshot`} />
@@ -23,17 +23,18 @@ function ProjectImage({ project, index }) {
     </>
   );
 
-  if (project.image && project.demo && project.demo !== "#") {
+  if (project.image) {
     return (
-      <a
-        className={`${className} project-image-link`}
-        href={project.demo}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title} live website (opens in a new tab)`}
+      <button
+        className={`${className} project-image-trigger`}
+        type="button"
+        onClick={(event) =>
+          onImageOpen(project.image, `${project.title} screenshot`, event.currentTarget)
+        }
+        aria-label={`Preview ${project.title} screenshot`}
       >
         {content}
-      </a>
+      </button>
     );
   }
 
@@ -46,9 +47,24 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [showTop, setShowTop] = useState(false);
   const [previewImage, setPreviewImage] = useState(null);
+  const [previewClosing, setPreviewClosing] = useState(false);
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
   const submissionInProgress = useRef(false);
+  const previewTrigger = useRef(null);
+  const previewCloseTimer = useRef(null);
+  const previewCloseButton = useRef(null);
+
+  const closeImagePreview = useCallback(() => {
+    if (previewCloseTimer.current !== null) return;
+
+    setPreviewClosing(true);
+    previewCloseTimer.current = window.setTimeout(() => {
+      setPreviewImage(null);
+      setPreviewClosing(false);
+      previewCloseTimer.current = null;
+    }, 180);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -81,21 +97,30 @@ export default function App() {
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setPreviewImage(null);
+      if (event.key === "Escape") {
+        closeImagePreview();
+      } else if (event.key === "Tab") {
+        event.preventDefault();
+        previewCloseButton.current?.focus();
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    window.requestAnimationFrame(() => {
-      document.querySelector(".image-modal-close")?.focus();
-    });
+    const focusFrame = window.requestAnimationFrame(() => previewCloseButton.current?.focus());
 
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      window.cancelAnimationFrame(focusFrame);
+      previewTrigger.current?.focus();
     };
-  }, [previewImage]);
+  }, [previewImage, closeImagePreview]);
 
-  const openImagePreview = (src, alt) => setPreviewImage({ src, alt });
+  const openImagePreview = (src, alt, trigger = document.activeElement) => {
+    previewTrigger.current = trigger;
+    setPreviewClosing(false);
+    setPreviewImage({ src, alt });
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -320,7 +345,11 @@ export default function App() {
             {projects.map((project, index) => (
               <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.title}>
                 {project.featured && <span className="featured-label">Featured project</span>}
-                <ProjectImage project={project} index={index} />
+                <ProjectImage
+                  project={project}
+                  index={index}
+                  onImageOpen={openImagePreview}
+                />
                 <div className="project-content">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
@@ -453,19 +482,20 @@ export default function App() {
 
       {previewImage && (
         <div
-          className="image-modal"
+          className={`image-modal${previewClosing ? " closing" : ""}`}
           role="dialog"
           aria-modal="true"
           aria-label={`${previewImage.alt} preview`}
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setPreviewImage(null);
+            if (event.target === event.currentTarget) closeImagePreview();
           }}
         >
           <button
             type="button"
             className="image-modal-close"
-            onClick={() => setPreviewImage(null)}
+            onClick={closeImagePreview}
             aria-label="Close image preview"
+            ref={previewCloseButton}
           >
             <svg
               aria-hidden="true"
