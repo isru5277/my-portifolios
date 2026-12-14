@@ -931,6 +931,24 @@ section[id] {
   height: 100%;
   object-fit: contain;
   object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.project-image-link {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.project-image-link:hover .project-thumbnail,
+.project-image-link:focus-visible .project-thumbnail {
+  transform: scale(1.04);
+}
+
+.project-image-link:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 
 .project-image.has-thumbnail {
@@ -1438,6 +1456,15 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .typing-caret {
     animation: none;
+  }
+
+  .project-thumbnail {
+    transition: none;
+  }
+
+  .project-image-link:hover .project-thumbnail,
+  .project-image-link:focus-visible .project-thumbnail {
+    transform: none;
   }
 
   .hero .button {

@@ -11,6 +11,35 @@ const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Contact"
 const orderedExperience = [...experience].sort(
   (first, second) => Date.parse(second.startDate) - Date.parse(first.startDate)
 );
+
+function ProjectImage({ project, index }) {
+  const className = `project-image project-image-${index + 1} ${project.image ? "has-thumbnail" : ""}`;
+  const content = project.image ? (
+    <img className="project-thumbnail" src={project.image} alt={`${project.title} screenshot`} />
+  ) : (
+    <>
+      <span>{String(index + 1).padStart(2, "0")}</span>
+      <strong>{project.title}</strong>
+    </>
+  );
+
+  if (project.image && project.demo && project.demo !== "#") {
+    return (
+      <a
+        className={`${className} project-image-link`}
+        href={project.demo}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} live website (opens in a new tab)`}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return <div className={className}>{content}</div>;
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "dark");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -291,16 +320,7 @@ export default function App() {
             {projects.map((project, index) => (
               <article className={`project-card ${project.featured ? "featured" : ""}`} key={project.title}>
                 {project.featured && <span className="featured-label">Featured project</span>}
-                <div className={`project-image project-image-${index + 1} ${project.image ? "has-thumbnail" : ""}`}>
-                  {project.image ? (
-                    <img className="project-thumbnail" src={project.image} alt={`${project.title} screenshot`} />
-                  ) : (
-                    <>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <strong>{project.title}</strong>
-                    </>
-                  )}
-                </div>
+                <ProjectImage project={project} index={index} />
                 <div className="project-content">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
