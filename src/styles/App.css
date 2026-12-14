@@ -934,18 +934,21 @@ section[id] {
   transition: transform 0.3s ease;
 }
 
-.project-image-link {
+.project-image-trigger {
+  border: 0;
+  border-bottom: 1px solid var(--border);
   color: inherit;
-  cursor: pointer;
-  text-decoration: none;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
 }
 
-.project-image-link:hover .project-thumbnail,
-.project-image-link:focus-visible .project-thumbnail {
-  transform: scale(1.04);
+.project-image-trigger:hover .project-thumbnail,
+.project-image-trigger:focus-visible .project-thumbnail {
+  transform: scale(1.035);
 }
 
-.project-image-link:focus-visible {
+.project-image-trigger:focus-visible {
   z-index: 1;
   outline: 3px solid var(--accent);
   outline-offset: -3px;
@@ -1203,7 +1206,11 @@ footer {
   padding: 64px 20px 20px;
   background: rgba(2, 8, 18, 0.82);
   backdrop-filter: blur(8px);
-  animation: image-modal-enter 0.18s ease-out;
+  animation: image-modal-enter 0.18s ease-out both;
+}
+
+.image-modal.closing {
+  animation: image-modal-exit 0.18s ease-in both;
 }
 
 .image-modal-close {
@@ -1232,7 +1239,8 @@ footer {
 
 .image-modal-image {
   max-width: min(92vw, 1100px);
-  max-height: 88vh;
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
   width: auto;
   height: auto;
   display: block;
@@ -1241,6 +1249,11 @@ footer {
   object-fit: contain;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
   cursor: default;
+  animation: image-modal-image-enter 0.22s ease-out both;
+}
+
+.image-modal.closing .image-modal-image {
+  animation: image-modal-image-exit 0.18s ease-in both;
 }
 
 @keyframes image-modal-enter {
@@ -1249,6 +1262,37 @@ footer {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes image-modal-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes image-modal-image-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes image-modal-image-exit {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
   }
 }
 
@@ -1409,7 +1453,15 @@ footer {
     gap: 14px;
   }
 
-  .experience-certificate-preview,
+  .experience-certificate-preview {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .experience-certificate-preview img {
+    height: clamp(140px, 35vw, 220px);
+  }
+
   .experience-demo-visual {
     max-width: 230px;
   }
@@ -1446,11 +1498,6 @@ footer {
   .experience-section .experience-heading {
     margin-bottom: 28px;
   }
-
-  .experience-card-main {
-    grid-template-columns: minmax(100px, 0.35fr) minmax(0, 1fr);
-    gap: 14px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1462,9 +1509,14 @@ footer {
     transition: none;
   }
 
-  .project-image-link:hover .project-thumbnail,
-  .project-image-link:focus-visible .project-thumbnail {
+  .project-image-trigger:hover .project-thumbnail,
+  .project-image-trigger:focus-visible .project-thumbnail {
     transform: none;
+  }
+
+  .image-modal,
+  .image-modal-image {
+    animation: none;
   }
 
   .hero .button {
