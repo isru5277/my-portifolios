@@ -1,41 +1,54 @@
 import { useEffect, useState } from "react";
 
+const roleDescriptions = [
+  "Frontend Developer",
+  "Full Stack Developer",
+  "Software Engineering Student",
+];
+
 const profileCodeLines = [
-  { key: '"role"', value: '"Frontend Developer"' },
   { key: '"focus"', value: '"Aspiring Full Stack Developer"' },
   { key: '"education"', value: '"Software Engineering Student"' },
   { key: '"goal"', value: '"Digital solutions for traditional systems"' },
 ];
 
 export default function ProfileCode() {
-  const [lineIndex, setLineIndex] = useState(0);
+  const [roleIndex, setRoleIndex] = useState(0);
   const [characterIndex, setCharacterIndex] = useState(0);
+  const [deleting, setDeleting] = useState(false);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     if (reducedMotion) {
-      setLineIndex(profileCodeLines.length);
+      setCharacterIndex(roleDescriptions[0].length);
       return undefined;
     }
 
-    if (lineIndex >= profileCodeLines.length) return undefined;
+    const role = roleDescriptions[roleIndex];
+    let delay = deleting ? 38 : 68;
 
-    const line = `${profileCodeLines[lineIndex].key}: ${profileCodeLines[lineIndex].value},`;
+    if (!deleting && characterIndex === role.length) delay = 1350;
+    if (deleting && characterIndex === 0) delay = 380;
+
     const timeoutId = window.setTimeout(() => {
-      if (characterIndex < line.length) {
+      if (!deleting && characterIndex < role.length) {
         setCharacterIndex((current) => current + 1);
-      } else {
-        setCharacterIndex(0);
-        setLineIndex((current) => current + 1);
+      } else if (!deleting && characterIndex === role.length) {
+        setDeleting(true);
+      } else if (deleting && characterIndex > 0) {
+        setCharacterIndex((current) => current - 1);
+      } else if (deleting && characterIndex === 0) {
+        setRoleIndex((current) => (current + 1) % roleDescriptions.length);
+        setDeleting(false);
       }
-    }, characterIndex < line.length ? 28 : 320);
+    }, delay);
 
     return () => window.clearTimeout(timeoutId);
-  }, [characterIndex, lineIndex, reducedMotion]);
+  }, [characterIndex, deleting, reducedMotion, roleIndex]);
 
-  const visibleLines = reducedMotion
-    ? profileCodeLines
-    : profileCodeLines.slice(0, lineIndex);
+  const typedRole = reducedMotion
+    ? roleDescriptions[0]
+    : roleDescriptions[roleIndex].slice(0, characterIndex);
 
   return (
     <div className="profile-code-card" aria-label="Developer profile information">
@@ -45,7 +58,14 @@ export default function ProfileCode() {
       </div>
       <div className="profile-code-body" aria-hidden="true">
         <span className="json-brace">{"{"}</span>
-        {visibleLines.map((line, index) => (
+        <div className="json-line">
+          <span className="json-key">{'"role"'}</span>
+          <span>: </span>
+          <span className="json-value">{`"${typedRole}"`}</span>
+          <span>,</span>
+          <span className="typing-caret" />
+        </div>
+        {profileCodeLines.map((line, index) => (
           <div className="json-line" key={line.key}>
             <span className="json-key">{line.key}</span>
             <span>: </span>
@@ -53,19 +73,7 @@ export default function ProfileCode() {
             {index < profileCodeLines.length - 1 ? "," : ""}
           </div>
         ))}
-        {!reducedMotion && lineIndex < profileCodeLines.length && (() => {
-          const line = profileCodeLines[lineIndex];
-          const fullLine = `${line.key}: ${line.value}${lineIndex < profileCodeLines.length - 1 ? "," : ""}`;
-          return (
-            <div className="json-line typing-line">
-              {fullLine.slice(0, characterIndex)}
-              <span className="typing-caret" />
-            </div>
-          );
-        })()}
-        {(reducedMotion || lineIndex >= profileCodeLines.length) && (
-          <span className="json-brace">{"}"}</span>
-        )}
+        <span className="json-brace">{"}"}</span>
       </div>
     </div>
   );
