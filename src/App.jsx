@@ -254,11 +254,11 @@ export default function App() {
               <a className="button button-primary" href="#projects">View My Projects</a>
               <details className="cv-menu">
                 <summary
-                  className="button button-secondary"
+                  className="button button-primary"
                   title="CV options"
-                  aria-label="Download CV options"
+                  aria-label="CV options"
                 >
-                  Download CV
+                  View CV
                 </summary>
                 <div className="cv-dropdown">
                   <a

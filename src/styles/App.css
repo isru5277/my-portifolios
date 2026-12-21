@@ -379,8 +379,8 @@ section[id] {
 }
 
 .cv-menu[open] > summary {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent-strong);
+  color: #08120f;
 }
 
 .cv-dropdown {
