@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const profileCodeLines = [
-  { key: '"role"', value: "Full Stack Developer" },
+  { key: '"role"', value: "Frontend Developer" },
   { key: '"focus"', value: "Aspiring Full Stack Developer" },
   { key: '"education"', value: "Software Engineering Student" },
   { key: '"goal"', value: "Digital solutions for traditional systems" },

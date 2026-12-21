@@ -7,7 +7,7 @@ export const portfolioData = {
   shortName: "Israel",
   headline: " Frontend Developer",
   introduction:
-    "I’m a Software Engineering student, passionate about finding digital solutions to traditional problems and building responsive, full-stack experiences.",
+    "I’m a Software Engineering student, passionate about finding digital solutions to traditional problems and building responsive,modern web experiences.",
   profileImage: "/israel.jpg",
   cvLink: "/Israel-Yihun-CV.pdf",
   socialLinks: [

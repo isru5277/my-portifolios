@@ -2,6 +2,7 @@
   --bg: #09111f;
   --surface: #101a2b;
   --surface-raised: #152136;
+  --footer-bg: #1f2937;
   --text: #edf3fb;
   --muted: #9daabd;
   --accent: #3bb99b;
@@ -16,6 +17,7 @@
   --bg: #f7f9fc;
   --surface: #ffffff;
   --surface-raised: #eef3f7;
+  --footer-bg: #e5e7eb;
   --text: #172033;
   --muted: #647187;
   --accent: #16856f;
@@ -1168,6 +1170,7 @@ section[id] {
 }
 
 footer {
+  background: var(--footer-bg);
   border-top: 1px solid var(--border);
 }
 
