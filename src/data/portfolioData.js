@@ -24,7 +24,6 @@ export const skills = [
     icon: "code",
     technologies: [
       { name: "React", icon: "react/react-original.svg" },
-      { name: "Tailwind CSS", icon: "tailwindcss/tailwindcss-original.svg" },
       { name: "JavaScript", icon: "javascript/javascript-original.svg" },
     ],
   },
