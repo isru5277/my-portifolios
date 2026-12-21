@@ -24,8 +24,7 @@ export const skills = [
     icon: "code",
     technologies: [
       { name: "React", icon: "react/react-original.svg" },
-      { name: "HTML5", icon: "html5/html5-original.svg" },
-      { name: "CSS3", icon: "css3/css3-original.svg" },
+      { name: "Tailwind CSS", icon: "tailwindcss/tailwindcss-original.svg" },
       { name: "JavaScript", icon: "javascript/javascript-original.svg" },
     ],
   },
@@ -33,8 +32,7 @@ export const skills = [
     title: "Backend Development",
     icon: "server",
     technologies: [
-      { name: "Java", icon: "java/java-original.svg" },
-      { name: "JavaFX", icon: null },
+      { name: "Node.js", icon: "nodejs/nodejs-original.svg" },
     ],
   },
   {
@@ -48,6 +46,8 @@ export const skills = [
     technologies: [
       { name: "Git", icon: "git/git-original.svg" },
       { name: "GitHub", icon: "github/github-original.svg" },
+      { name: "Vercel", icon: "vercel/vercel-original.svg" },
+      { name: "VS Code", icon: "vscode/vscode-original.svg" },
     ],
   },
 ];
