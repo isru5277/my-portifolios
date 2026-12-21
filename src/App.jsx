@@ -252,14 +252,32 @@ export default function App() {
             <p className="hero-introduction">{portfolioData.introduction}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">View My Projects</a>
-              <a
-                className="button button-secondary"
-                href={portfolioData.cvLink}
-                download="Israel-Yihun-CV.pdf"
-                title="Download CV"
-              >
-                Download CV
-              </a>
+              <details className="cv-menu">
+                <summary
+                  className="button button-secondary"
+                  title="CV options"
+                  aria-label="Download CV options"
+                >
+                  Download CV
+                </summary>
+                <div className="cv-dropdown">
+                  <a
+                    href={portfolioData.cvLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View CV in a new tab"
+                  >
+                    View CV
+                  </a>
+                  <a
+                    href={portfolioData.cvLink}
+                    download="Israel-Yihun-CV.pdf"
+                    aria-label="Download CV"
+                  >
+                    Download CV
+                  </a>
+                </div>
+              </details>
             </div>
           </div>
         </section>
