@@ -460,6 +460,8 @@ section[id] {
   grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.18fr);
   align-items: center;
   gap: 64px;
+  width: 100%;
+  min-width: 0;
 }
 
 .about-photo {
@@ -501,6 +503,11 @@ section[id] {
   outline-offset: 3px;
 }
 
+.about-content {
+  width: 100%;
+  min-width: 0;
+}
+
 .about-content h2 {
   margin: 0 0 22px;
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
@@ -537,6 +544,10 @@ section[id] {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .highlight-icon {
@@ -549,12 +560,17 @@ section[id] {
   border-radius: 8px;
   color: var(--accent);
   background: var(--bg);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .about-highlight div {
   display: grid;
   gap: 3px;
   min-width: 0;
+  transition: transform 0.25s ease;
 }
 
 .about-highlight strong {
@@ -566,6 +582,47 @@ section[id] {
   color: var(--muted);
   font-size: 0.76rem;
   line-height: 1.35;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about-highlight:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+    transform: translateY(-4px);
+  }
+
+  .about-highlight:hover .highlight-icon {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .about-highlight:hover div {
+    transform: translateX(2px);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .about-highlight {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .about-highlight:active {
+    border-color: var(--accent);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .about-highlight:active .highlight-icon {
+    border-color: var(--accent);
+    background: var(--surface-raised);
+    transform: translateY(-1px) scale(1.03);
+  }
+
+  .about-highlight:active div {
+    transform: translateX(1px);
+  }
 }
 
 .experience-showcase-card .experience-description,
@@ -1453,6 +1510,7 @@ footer {
 
   .about-photo {
     max-width: 420px;
+    justify-self: center;
   }
 
   .footer-inner {
@@ -1502,7 +1560,7 @@ footer {
   }
 
   .about-layout {
-    gap: 32px;
+    gap: 28px;
   }
 
   .experience-card-main {
@@ -1524,11 +1582,14 @@ footer {
   }
 
   .about-photo {
-    max-width: 100%;
+    width: 100%;
+    max-width: 360px;
+    justify-self: center;
   }
 
   .about-highlights {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
 
