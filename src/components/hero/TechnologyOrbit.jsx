@@ -96,7 +96,9 @@ export default function TechnologyOrbit() {
 
   return (
     <div
-      className={`technology-orbit ${isInteracting ? "is-interacting" : ""}`}
+      className={`technology-orbit ${isInteracting ? "is-interacting" : ""} ${
+        selectedCategory ? "has-selection" : ""
+      }`}
       role="group"
       aria-label="Technology skills orbit"
     >
@@ -108,7 +110,7 @@ export default function TechnologyOrbit() {
         <span className="orbit-particle orbit-particle-three" />
       </div>
 
-      <div className="orbit-core">
+      <div className={`orbit-core ${selectedCategory ? "is-pulsing" : ""}`}>
         <span className="orbit-core-icon"><Icon name="code" size={30} /></span>
         <strong>Frontend Developer</strong>
         <span>Growing Toward Full-Stack</span>
@@ -134,6 +136,7 @@ export default function TechnologyOrbit() {
               setSelectedCategory((current) => (current === category.id ? null : category.id));
             }}
           >
+            <span className="technology-orbit-connector" aria-hidden="true" />
             <span className="technology-category-header">
               <span className="technology-category-icon"><Icon name={category.icon} size={18} /></span>
               <span>
