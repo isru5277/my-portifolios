@@ -94,6 +94,22 @@ export default function TechnologyOrbit() {
   const [hoveredCategory, setHoveredCategory] = useState(null);
   const isInteracting = hoveredCategory !== null || selectedCategory !== null;
 
+  const handlePointerMove = (event) => {
+    if (event.pointerType !== "mouse") return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const horizontal = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+    const vertical = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+
+    event.currentTarget.style.setProperty("--orbit-tilt-x", `${-vertical * 4}deg`);
+    event.currentTarget.style.setProperty("--orbit-tilt-y", `${horizontal * 5}deg`);
+  };
+
+  const resetPointerTilt = (event) => {
+    event.currentTarget.style.setProperty("--orbit-tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--orbit-tilt-y", "0deg");
+  };
+
   return (
     <div
       className={`technology-orbit ${isInteracting ? "is-interacting" : ""} ${
@@ -101,6 +117,8 @@ export default function TechnologyOrbit() {
       }`}
       role="group"
       aria-label="Technology skills orbit"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointerTilt}
     >
       <div className="orbit-rings" aria-hidden="true">
         <span className="orbit-ring orbit-ring-outer" />
@@ -108,6 +126,9 @@ export default function TechnologyOrbit() {
         <span className="orbit-particle orbit-particle-one" />
         <span className="orbit-particle orbit-particle-two" />
         <span className="orbit-particle orbit-particle-three" />
+        <span className="orbit-particle orbit-particle-four" />
+        <span className="orbit-particle orbit-particle-five" />
+        <span className="orbit-particle orbit-particle-six" />
       </div>
 
       <div className={`orbit-core ${selectedCategory ? "is-pulsing" : ""}`}>
