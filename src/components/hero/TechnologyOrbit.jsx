@@ -44,7 +44,7 @@ const categories = [
     position: "bottom-right",
     technologies: [
       { name: "VS Code", mark: "vscode" },
-      { name: "git", mark: "git" },
+      { name: "Git", mark: "git" },
       { name: "GitHub", mark: "github" },
       { name: "Vercel", mark: "vercel" },
     ],
@@ -127,8 +127,6 @@ export default function TechnologyOrbit() {
         <span className="orbit-particle orbit-particle-two" />
         <span className="orbit-particle orbit-particle-three" />
         <span className="orbit-particle orbit-particle-four" />
-        <span className="orbit-particle orbit-particle-five" />
-        <span className="orbit-particle orbit-particle-six" />
       </div>
 
       <div className={`orbit-core ${selectedCategory ? "is-pulsing" : ""}`}>
