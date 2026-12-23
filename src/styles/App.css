@@ -331,6 +331,20 @@ section[id] {
   transition: transform 0.35s ease;
 }
 
+.technology-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--json-value) 7%, transparent),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
 .orbit-rings {
   position: absolute;
   inset: 0;
@@ -360,6 +374,17 @@ section[id] {
 
 .orbit-ring-outer {
   inset: 52px;
+}
+
+.orbit-ring-middle {
+  inset: 74px;
+  animation-delay: -1.2s, -6s;
+  animation-direction: normal, reverse;
+}
+
+.orbit-ring-middle::before {
+  background: #9f6bff;
+  box-shadow: 0 0 12px color-mix(in srgb, #9f6bff 75%, transparent);
 }
 
 .orbit-ring-inner {

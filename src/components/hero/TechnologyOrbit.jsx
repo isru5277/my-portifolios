@@ -122,6 +122,7 @@ export default function TechnologyOrbit() {
     >
       <div className="orbit-rings" aria-hidden="true">
         <span className="orbit-ring orbit-ring-outer" />
+        <span className="orbit-ring orbit-ring-middle" />
         <span className="orbit-ring orbit-ring-inner" />
         <span className="orbit-particle orbit-particle-one" />
         <span className="orbit-particle orbit-particle-two" />
