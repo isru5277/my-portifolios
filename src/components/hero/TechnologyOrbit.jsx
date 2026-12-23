@@ -1,0 +1,153 @@
+import { useState } from "react";
+import Icon from "../common/Icon";
+
+const categories = [
+  {
+    id: "frontend",
+    title: "Frontend",
+    label: "Main Strength",
+    icon: "code",
+    position: "top-left",
+    technologies: [
+      { name: "React", mark: "react" },
+      { name: "JavaScript", mark: "js" },
+      { name: "Tailwind CSS", mark: "tailwind" },
+    ],
+  },
+  {
+    id: "backend",
+    title: "Backend",
+    label: "Currently Learning",
+    icon: "server",
+    position: "top-right",
+    technologies: [
+      { name: "Node.js", mark: "node" },
+      { name: "Express.js", mark: "express" },
+    ],
+  },
+  {
+    id: "database",
+    title: "Database",
+    label: "Basic Knowledge",
+    icon: "database",
+    position: "bottom-left",
+    technologies: [
+      { name: "MongoDB", mark: "mongo" },
+      { name: "MySQL", mark: "mysql" },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools",
+    label: "Daily Workflow",
+    icon: "tools",
+    position: "bottom-right",
+    technologies: [
+      { name: "VS Code", mark: "vscode" },
+      { name: "git", mark: "git" },
+      { name: "GitHub", mark: "github" },
+      { name: "Vercel", mark: "vercel" },
+    ],
+  },
+];
+
+function TechnologyMark({ mark }) {
+  if (mark === "react") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <ellipse cx="12" cy="12" rx="10" ry="4" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+        <circle cx="12" cy="12" r="1.8" />
+      </svg>
+    );
+  }
+
+  if (mark === "github") {
+    return <Icon name="github" size={15} />;
+  }
+
+  if (mark === "vercel") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 22 21H2Z" />
+      </svg>
+    );
+  }
+
+  const marks = {
+    js: "JS",
+    tailwind: "TW",
+    node: "N",
+    express: "EX",
+    mongo: "M",
+    mysql: "SQL",
+    vscode: "VS",
+    git: "git",
+  };
+
+  return <span aria-hidden="true">{marks[mark]}</span>;
+}
+
+export default function TechnologyOrbit() {
+  const [selectedCategory, setSelectedCategory] = useState(null);
+
+  return (
+    <div
+      className={`technology-orbit ${selectedCategory ? "is-interacting" : ""}`}
+      role="group"
+      aria-label="Technology skills orbit"
+    >
+      <div className="orbit-rings" aria-hidden="true">
+        <span className="orbit-ring orbit-ring-outer" />
+        <span className="orbit-ring orbit-ring-inner" />
+        <span className="orbit-particle orbit-particle-one" />
+        <span className="orbit-particle orbit-particle-two" />
+        <span className="orbit-particle orbit-particle-three" />
+      </div>
+
+      <div className="orbit-core">
+        <span className="orbit-core-icon"><Icon name="code" size={30} /></span>
+        <strong>Frontend Developer</strong>
+        <span>Growing Toward Full-Stack</span>
+      </div>
+
+      <div className="technology-categories">
+        {categories.map((category) => (
+          <button
+            key={category.id}
+            type="button"
+            className={`technology-category technology-category-${category.position} ${
+              selectedCategory === category.id ? "is-selected" : ""
+            }`}
+            data-category={category.id}
+            aria-pressed={selectedCategory === category.id}
+            onMouseEnter={() => setSelectedCategory(category.id)}
+            onMouseLeave={() => setSelectedCategory(null)}
+            onFocus={() => setSelectedCategory(category.id)}
+            onBlur={() => setSelectedCategory(null)}
+            onClick={() => setSelectedCategory(category.id)}
+          >
+            <span className="technology-category-header">
+              <span className="technology-category-icon"><Icon name={category.icon} size={18} /></span>
+              <span>
+                <strong>{category.title}</strong>
+                <small>{category.label}</small>
+              </span>
+            </span>
+            <span className="technology-list">
+              {category.technologies.map((technology) => (
+                <span className="technology-item" key={technology.name}>
+                  <span className={`technology-mark technology-mark-${technology.mark}`}>
+                    <TechnologyMark mark={technology.mark} />
+                  </span>
+                  {technology.name}
+                </span>
+              ))}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}

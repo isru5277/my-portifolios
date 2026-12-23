@@ -315,6 +315,379 @@ section[id] {
   line-height: 1.8;
 }
 
+.technology-orbit {
+  --orbit-accent: var(--accent);
+  position: relative;
+  width: 540px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+.orbit-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orbit-ring {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--orbit-accent) 26%, var(--border));
+  border-radius: 50%;
+  animation: orbit-ring-glow 4.8s ease-in-out infinite;
+}
+
+.orbit-ring-outer {
+  inset: 52px;
+}
+
+.orbit-ring-inner {
+  inset: 96px;
+  animation-delay: -2.4s;
+}
+
+.orbit-particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform-origin: 0 0;
+  animation: orbit-particle 14s linear infinite;
+}
+
+.orbit-particle-two {
+  width: 5px;
+  height: 5px;
+  background: var(--json-value);
+  animation-duration: 18s;
+  animation-direction: reverse;
+  animation-delay: -7s;
+}
+
+.orbit-particle-three {
+  width: 4px;
+  height: 4px;
+  background: var(--accent-strong);
+  animation-duration: 22s;
+  animation-delay: -12s;
+}
+
+.technology-orbit.is-interacting .orbit-ring,
+.technology-orbit.is-interacting .orbit-particle {
+  animation-play-state: paused;
+}
+
+.orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 180px;
+  min-height: 180px;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 9px color-mix(in srgb, var(--accent) 7%, transparent),
+    0 18px 38px rgba(0, 0, 0, 0.16);
+  transform: translate(-50%, -50%);
+}
+
+.orbit-core-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--bg);
+}
+
+.orbit-core strong {
+  font-size: 0.94rem;
+  line-height: 1.25;
+}
+
+.orbit-core > span:last-child {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.technology-categories {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.technology-category {
+  position: absolute;
+  width: 178px;
+  min-height: 126px;
+  padding: 14px;
+  color: var(--text);
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.technology-category-top-left {
+  top: 0;
+  left: 0;
+}
+
+.technology-category-top-right {
+  top: 0;
+  right: 0;
+}
+
+.technology-category-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.technology-category-bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+.technology-category[data-category="frontend"] {
+  border-color: color-mix(in srgb, var(--json-value) 55%, var(--border));
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.12),
+    0 0 20px color-mix(in srgb, var(--json-value) 10%, transparent);
+}
+
+.technology-category:hover,
+.technology-category.is-selected,
+.technology-category:focus-visible {
+  z-index: 5;
+  border-color: var(--accent);
+  background: var(--surface-raised);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+  transform: translateY(-5px);
+  outline: none;
+}
+
+.technology-category[data-category="frontend"]:hover,
+.technology-category[data-category="frontend"].is-selected,
+.technology-category[data-category="frontend"]:focus-visible {
+  border-color: var(--json-value);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.18),
+    0 0 22px color-mix(in srgb, var(--json-value) 16%, transparent);
+}
+
+.technology-category-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transition: transform 0.25s ease;
+}
+
+.technology-category-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--bg);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.technology-category[data-category="frontend"] .technology-category-icon {
+  color: var(--json-value);
+}
+
+.technology-category:hover .technology-category-icon,
+.technology-category.is-selected .technology-category-icon,
+.technology-category:focus-visible .technology-category-icon {
+  border-color: var(--accent);
+  background: var(--surface);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.technology-category[data-category="frontend"]:hover .technology-category-icon,
+.technology-category[data-category="frontend"].is-selected .technology-category-icon,
+.technology-category[data-category="frontend"]:focus-visible .technology-category-icon {
+  border-color: var(--json-value);
+}
+
+.technology-category-header strong,
+.technology-category-header small {
+  display: block;
+}
+
+.technology-category-header strong {
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.technology-category-header small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.58rem;
+  line-height: 1.25;
+}
+
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 11px;
+  transition: transform 0.25s ease;
+}
+
+.technology-category:hover .technology-list,
+.technology-category.is-selected .technology-list,
+.technology-category:focus-visible .technology-list {
+  transform: translateY(-1px);
+}
+
+.technology-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.technology-mark {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 0.48rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.technology-mark svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.technology-mark-react,
+.technology-mark-vercel {
+  color: var(--json-value);
+}
+
+.technology-mark-js {
+  color: #d8bd00;
+}
+
+.technology-mark-tailwind {
+  color: var(--json-value);
+}
+
+.technology-mark-mongo {
+  color: var(--accent-strong);
+}
+
+@keyframes orbit-particle {
+  from {
+    transform: rotate(0deg) translateX(216px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(216px) rotate(-360deg);
+  }
+}
+
+@keyframes orbit-ring-glow {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 1050px) {
+  .technology-orbit {
+    width: min(100%, 520px);
+    aspect-ratio: auto;
+  }
+
+  .orbit-rings {
+    display: none;
+  }
+
+  .orbit-core {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 150px;
+    min-height: 150px;
+    margin: 0 auto 16px;
+    padding: 18px 14px;
+    transform: none;
+  }
+
+  .technology-categories {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .technology-category {
+    position: static;
+    width: 100%;
+    min-height: 118px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .technology-categories {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hero-actions,
 .project-actions {
   display: flex;
@@ -1643,5 +2016,10 @@ footer {
 
   .experience-showcase-card {
     transition: none;
+  }
+
+  .orbit-ring,
+  .orbit-particle {
+    animation: none;
   }
 }

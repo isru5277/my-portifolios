@@ -6,6 +6,7 @@ import Icon from "./components/common/Icon";
 import ProfileImage from "./components/common/ProfileImage";
 import ProfileCode from "./components/common/ProfileCode";
 import ExperienceCard from "./components/experience/ExperienceCard";
+import TechnologyOrbit from "./components/hero/TechnologyOrbit";
 
 const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Contact"];
 const orderedExperience = [...experience].sort(
@@ -280,6 +281,8 @@ export default function App() {
               </details>
             </div>
           </div>
+
+          <TechnologyOrbit />
         </section>
 
         <section id="about" className="section">
