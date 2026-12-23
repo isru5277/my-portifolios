@@ -335,7 +335,9 @@ section[id] {
   position: absolute;
   border: 1px solid color-mix(in srgb, var(--orbit-accent) 26%, var(--border));
   border-radius: 50%;
-  animation: orbit-ring-glow 4.8s ease-in-out infinite;
+  animation:
+    orbit-ring-glow 4.8s ease-in-out infinite,
+    orbit-ring-spin 24s linear infinite;
 }
 
 .orbit-ring-outer {
@@ -344,7 +346,8 @@ section[id] {
 
 .orbit-ring-inner {
   inset: 96px;
-  animation-delay: -2.4s;
+  animation-delay: -2.4s, -12s;
+  animation-direction: normal, reverse;
 }
 
 .orbit-particle {
@@ -494,6 +497,10 @@ section[id] {
   outline: none;
 }
 
+.technology-category.is-selected {
+  min-height: 196px;
+}
+
 .technology-category[data-category="frontend"]:hover,
 .technology-category[data-category="frontend"].is-selected,
 .technology-category[data-category="frontend"]:focus-visible {
@@ -561,12 +568,73 @@ section[id] {
   line-height: 1.25;
 }
 
+.technology-explore-hint {
+  display: block;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.technology-category.is-selected .technology-explore-hint {
+  height: 0;
+  margin-top: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  overflow: hidden;
+}
+
 .technology-list {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
   margin-top: 11px;
   transition: transform 0.25s ease;
+}
+
+.technology-detail-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    grid-template-rows 0.3s ease,
+    margin-top 0.3s ease,
+    opacity 0.25s ease;
+}
+
+.technology-detail-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.technology-category.is-selected .technology-detail-panel {
+  grid-template-rows: 1fr;
+  margin-top: 11px;
+  opacity: 1;
+}
+
+.technology-category.is-selected .technology-list {
+  margin-top: 0;
+}
+
+.technology-detail-reset {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.technology-category[data-category="frontend"] .technology-detail-reset {
+  color: var(--json-value);
 }
 
 .technology-category:hover .technology-list,
@@ -643,6 +711,15 @@ section[id] {
   }
   50% {
     opacity: 0.78;
+  }
+}
+
+@keyframes orbit-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 

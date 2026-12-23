@@ -91,10 +91,12 @@ function TechnologyMark({ mark }) {
 
 export default function TechnologyOrbit() {
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [hoveredCategory, setHoveredCategory] = useState(null);
+  const isInteracting = hoveredCategory !== null || selectedCategory !== null;
 
   return (
     <div
-      className={`technology-orbit ${selectedCategory ? "is-interacting" : ""}`}
+      className={`technology-orbit ${isInteracting ? "is-interacting" : ""}`}
       role="group"
       aria-label="Technology skills orbit"
     >
@@ -122,11 +124,15 @@ export default function TechnologyOrbit() {
             }`}
             data-category={category.id}
             aria-pressed={selectedCategory === category.id}
-            onMouseEnter={() => setSelectedCategory(category.id)}
-            onMouseLeave={() => setSelectedCategory(null)}
-            onFocus={() => setSelectedCategory(category.id)}
-            onBlur={() => setSelectedCategory(null)}
-            onClick={() => setSelectedCategory(category.id)}
+            aria-label={`${selectedCategory === category.id ? "Reset" : "Explore"} ${category.title} technologies`}
+            onMouseEnter={() => setHoveredCategory(category.id)}
+            onMouseLeave={() => setHoveredCategory(null)}
+            onFocus={() => setHoveredCategory(category.id)}
+            onBlur={() => setHoveredCategory(null)}
+            onClick={() => {
+              setHoveredCategory(null);
+              setSelectedCategory((current) => (current === category.id ? null : category.id));
+            }}
           >
             <span className="technology-category-header">
               <span className="technology-category-icon"><Icon name={category.icon} size={18} /></span>
@@ -135,15 +141,25 @@ export default function TechnologyOrbit() {
                 <small>{category.label}</small>
               </span>
             </span>
-            <span className="technology-list">
-              {category.technologies.map((technology) => (
-                <span className="technology-item" key={technology.name}>
-                  <span className={`technology-mark technology-mark-${technology.mark}`}>
-                    <TechnologyMark mark={technology.mark} />
-                  </span>
-                  {technology.name}
+            <span className="technology-explore-hint">
+              Click to explore
+            </span>
+            <span className="technology-detail-panel">
+              <span className="technology-detail-panel-inner">
+                <span className="technology-list">
+                  {category.technologies.map((technology) => (
+                    <span className="technology-item" key={technology.name}>
+                      <span className={`technology-mark technology-mark-${technology.mark}`}>
+                        <TechnologyMark mark={technology.mark} />
+                      </span>
+                      {technology.name}
+                    </span>
+                  ))}
                 </span>
-              ))}
+                <span className="technology-detail-reset">
+                  Click again to return to orbit
+                </span>
+              </span>
             </span>
           </button>
         ))}
