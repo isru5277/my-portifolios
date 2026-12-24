@@ -32,7 +32,7 @@ const categories = [
     icon: "database",
     position: "bottom-left",
     technologies: [
-      { name: "MongoDB", mark: "mongo" },
+      
       { name: "MySQL", mark: "mysql" },
     ],
   },
